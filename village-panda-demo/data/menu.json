@@ -1,0 +1,1812 @@
+{
+  "_about": "Menu data for The Village Panda demo site. Transcribed from the restaurant's printed menu PDF (Nov 2026). Edit prices/dishes here; the Menu page and featured dishes read from this file. Flags: vegetarian = (V) on printed menu, spicy = chilli icon, nuts = peanut icon.",
+  "currency": "GBP",
+  "allergenNotice": "Our food may contain these 14 allergens: celery, cereals containing gluten, crustaceans, eggs, fish, lupin, milk, molluscs, mustard, nuts, peanuts, soya, sesame seeds and sulphur dioxide. If you have an allergy, please tell us when you order.",
+  "featured": [
+    {
+      "num": "20",
+      "image": "img/duck.jpg"
+    },
+    {
+      "num": "140",
+      "image": "img/porkbelly.jpg"
+    },
+    {
+      "num": "36",
+      "image": "img/dumplings.jpg"
+    },
+    {
+      "num": "90",
+      "image": "img/sweetsour.jpg"
+    },
+    {
+      "num": "8",
+      "image": "img/satay.jpg"
+    },
+    {
+      "num": "80",
+      "image": "img/kingprawn.jpg"
+    }
+  ],
+  "sections": [
+    {
+      "id": "starters",
+      "name": "Starters",
+      "note": "",
+      "items": [
+        {
+          "num": "1",
+          "name": "Edamame (Plain)",
+          "description": "",
+          "price": 3.99,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "2",
+          "name": "Edamame (Spicy)",
+          "description": "",
+          "price": 4.49,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "3",
+          "name": "Sesame Prawn Toast",
+          "description": "",
+          "price": 5.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "4",
+          "name": "Prawn Crackers",
+          "description": "",
+          "price": 2.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "5",
+          "name": "Crispy Seaweed",
+          "description": "",
+          "price": 4.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "6",
+          "name": "Butterfly Chicken",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "7",
+          "name": "Butterfly King Prawn",
+          "description": "",
+          "price": 7.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "8",
+          "name": "Satay Chicken on Skewers",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": true
+        },
+        {
+          "num": "9",
+          "name": "Salt & Pepper Chicken Wing",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "10",
+          "name": "Salt & Pepper Spare Ribs",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "11",
+          "name": "Salt & Pepper Chicken",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "12",
+          "name": "Salt & Pepper King Prawn",
+          "description": "",
+          "price": 8.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "13",
+          "name": "Salt & Pepper Squid",
+          "description": "",
+          "price": 8.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "13b",
+          "name": "Salt & Pepper Fish",
+          "description": "",
+          "price": 8.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "14",
+          "name": "Spare Ribs with BBQ Sauce",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "15",
+          "name": "Dry Spare Ribs",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "16",
+          "name": "Duck Watermelon Salad",
+          "description": "",
+          "price": 11.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": true
+        },
+        {
+          "num": "17",
+          "name": "Mock Duck Watermelon Salad",
+          "description": "",
+          "price": 9.99,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": true
+        },
+        {
+          "num": "18",
+          "name": "Tiger Prawn Tempura",
+          "description": "",
+          "price": 11.99,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "19",
+          "name": "Vegetable Tempura",
+          "description": "",
+          "price": 9.99,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "20",
+          "name": "Crisp Aromatic Duck (Quarter)",
+          "description": "",
+          "price": 11.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false,
+          "extras": [
+            {
+              "name": "Cucumber & spring onion",
+              "price": 1.99
+            },
+            {
+              "name": "Pancakes",
+              "price": 1.99
+            },
+            {
+              "name": "Hoi sin sauce",
+              "price": 1.99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soup",
+      "name": "Soup",
+      "note": "",
+      "items": [
+        {
+          "num": "21",
+          "name": "Miso Soup",
+          "description": "",
+          "price": 4.99,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "22",
+          "name": "Wonton Soup",
+          "description": "",
+          "price": 5.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": true
+        },
+        {
+          "num": "23",
+          "name": "Hot & Sour Soup",
+          "description": "",
+          "price": 5.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "24",
+          "name": "Egg Tomato Soup",
+          "description": "",
+          "price": 4.99,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "25",
+          "name": "Chicken with Sweetcorn Soup",
+          "description": "",
+          "price": 5.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "26",
+          "name": "Crabmeat Sweetcorn Soup",
+          "description": "",
+          "price": 5.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "27",
+          "name": "Vegetarian Hot & Sour Soup",
+          "description": "",
+          "price": 5.49,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "dim-sum",
+      "name": "Dim Sum",
+      "note": "",
+      "items": [
+        {
+          "num": "28",
+          "name": "Special Dim Sum",
+          "description": "2 sea fennel & 2 scallop",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "29",
+          "name": "Prawn Spring Rolls",
+          "description": "2 pieces",
+          "price": 4.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "30",
+          "name": "Sea Fennel Prawn Dumplings",
+          "description": "4 pieces",
+          "price": 6.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "30b",
+          "name": "Prawn Dumplings",
+          "description": "6 pieces",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "31",
+          "name": "Scallop Pork Siu Mai",
+          "description": "4 pieces · contains prawn",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "31b",
+          "name": "Pork Siu Mai",
+          "description": "4 pieces",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "32",
+          "name": "Japanese Chicken Gyoza",
+          "description": "4 pieces",
+          "price": 5.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "33",
+          "name": "BBQ Pork Buns",
+          "description": "2 pieces",
+          "price": 5.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "34",
+          "name": "Salted Egg Yolk Buns",
+          "description": "2 pieces",
+          "price": 5.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "35",
+          "name": "Spicy Wonton in Chilli Oil",
+          "description": "6 pieces",
+          "price": 6.99,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "36",
+          "name": "Grilled Chinese Pork Dumplings",
+          "description": "6 pieces",
+          "price": 7.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": true
+        },
+        {
+          "num": "36b",
+          "name": "Grilled Chinese Chicken Dumplings",
+          "description": "6 pieces",
+          "price": 7.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": true
+        }
+      ]
+    },
+    {
+      "id": "vegetable",
+      "name": "Vegetable Selection",
+      "note": "",
+      "items": [
+        {
+          "num": "37",
+          "name": "Mixed Vegetable Dumplings",
+          "description": "2 crystal & 2 jade",
+          "price": 5.99,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "38",
+          "name": "Black Truffle Vegetable Spring Rolls",
+          "description": "4 pieces",
+          "price": 5.49,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "38b",
+          "name": "Mini Spring Rolls",
+          "description": "8 pieces",
+          "price": 3.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "39",
+          "name": "Crystal Dumplings",
+          "description": "4 pieces",
+          "price": 5.99,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "40",
+          "name": "Jade Dumplings",
+          "description": "4 pieces",
+          "price": 5.99,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "41",
+          "name": "Japanese Vegetable Gyoza",
+          "description": "4 pieces",
+          "price": 5.49,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "41b",
+          "name": "Chinese Vegetable Dumplings",
+          "description": "6 pieces",
+          "price": 6.49,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "42",
+          "name": "Vegetable Buns",
+          "description": "2 pieces",
+          "price": 4.99,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "43",
+          "name": "Mixed Vegetable Chinese Curry",
+          "description": "",
+          "price": 6.49,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "44",
+          "name": "Mixed Vegetable with Black Bean Sauce",
+          "description": "",
+          "price": 6.49,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "45",
+          "name": "Sweet & Sour Mixed Vegetable Hong Kong Style",
+          "description": "",
+          "price": 6.49,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "46",
+          "name": "Salt & Pepper Chips",
+          "description": "",
+          "price": 4.49,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "47",
+          "name": "Stir-Fried Bok Choy",
+          "description": "",
+          "price": 6.49,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "48",
+          "name": "Stir-Fried Broccoli",
+          "description": "",
+          "price": 6.49,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "49",
+          "name": "Mock Duck",
+          "description": "",
+          "price": 9.99,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false,
+          "extras": [
+            {
+              "name": "Cucumber & spring onion",
+              "price": 1.99
+            },
+            {
+              "name": "Pancakes",
+              "price": 1.99
+            },
+            {
+              "name": "Hoi sin sauce",
+              "price": 1.99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tofu",
+      "name": "Tofu",
+      "note": "",
+      "items": [
+        {
+          "num": "50",
+          "name": "Tofu with Mixed Vegetables",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "51",
+          "name": "Tofu with Black Bean Sauce",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "52",
+          "name": "Salt & Pepper Tofu",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "53",
+          "name": "Fried Teriyaki Tofu with Bonito Flakes",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false,
+          "note": "Printed menu marks this (V), but bonito is fish. Confirm with the restaurant."
+        },
+        {
+          "num": "54",
+          "name": "Vegetarian Mapo Tofu",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "55",
+          "name": "Teppanyaki Tofu",
+          "description": "",
+          "price": 9.99,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "chicken",
+      "name": "Chicken",
+      "note": "",
+      "items": [
+        {
+          "num": "56",
+          "name": "Chicken with Mixed Vegetables",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "57",
+          "name": "Chicken with Ginger & Spring Onion",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "58",
+          "name": "Chicken with Szechuan Sauce",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "59",
+          "name": "Chicken with Mushroom",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "60",
+          "name": "Chicken with Black Bean Sauce",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "beef",
+      "name": "Beef",
+      "note": "",
+      "items": [
+        {
+          "num": "61",
+          "name": "Beef with Mixed Vegetables",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "62",
+          "name": "Beef with Ginger & Spring Onion",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "63",
+          "name": "Beef with Szechuan Sauce",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "64",
+          "name": "Beef with Mushroom",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "65",
+          "name": "Beef with Black Bean Sauce",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "66",
+          "name": "Crispy Shredded Chilli Beef",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "duck",
+      "name": "Duck",
+      "note": "",
+      "items": [
+        {
+          "num": "67",
+          "name": "Roast Duck with Mixed Vegetables",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "68",
+          "name": "Roast Duck with Ginger & Spring Onion",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "69",
+          "name": "Roast Duck with Szechuan Sauce",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "70",
+          "name": "Roast Duck with Mushroom",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "71",
+          "name": "Roast Duck with Black Bean Sauce",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "72",
+          "name": "Roast Duck with BBQ Sauce",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "pork",
+      "name": "Pork",
+      "note": "",
+      "items": [
+        {
+          "num": "73",
+          "name": "Roast Pork with Mixed Vegetables",
+          "description": "",
+          "price": 7.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "74",
+          "name": "Roast Pork with Ginger & Spring Onion",
+          "description": "",
+          "price": 7.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "75",
+          "name": "Roast Pork with Szechuan Sauce",
+          "description": "",
+          "price": 7.99,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "76",
+          "name": "Roast Pork with Mushroom",
+          "description": "",
+          "price": 7.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "77",
+          "name": "Roast Pork with Black Bean Sauce",
+          "description": "",
+          "price": 7.99,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "78",
+          "name": "Pork with BBQ Sauce",
+          "description": "",
+          "price": 7.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "king-prawn",
+      "name": "King Prawn",
+      "note": "",
+      "items": [
+        {
+          "num": "79",
+          "name": "King Prawn with Mixed Vegetables",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "80",
+          "name": "King Prawn with Ginger & Spring Onion",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "81",
+          "name": "King Prawn with Szechuan Sauce",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "82",
+          "name": "King Prawn with Mushroom",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "83",
+          "name": "King Prawn with Black Bean Sauce",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "lamb",
+      "name": "Lamb",
+      "note": "",
+      "items": [
+        {
+          "num": "84",
+          "name": "Lamb with Mixed Vegetables",
+          "description": "",
+          "price": 8.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "85",
+          "name": "Lamb with Ginger & Spring Onion",
+          "description": "",
+          "price": 8.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "86",
+          "name": "Lamb with Szechuan Sauce",
+          "description": "",
+          "price": 8.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "87",
+          "name": "Lamb with Mushroom",
+          "description": "",
+          "price": 8.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "88",
+          "name": "Lamb with Black Bean Sauce",
+          "description": "",
+          "price": 8.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "89",
+          "name": "Fried Lamb with Cumin",
+          "description": "",
+          "price": 8.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "sweet-sour",
+      "name": "Sweet & Sour",
+      "note": "",
+      "items": [
+        {
+          "num": "90",
+          "name": "Sweet & Sour Chicken Hong Kong Style",
+          "description": "",
+          "price": 7.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "91",
+          "name": "Sweet & Sour King Prawn Hong Kong Style",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "91b",
+          "name": "Sweet & Sour Fish Hong Kong Style",
+          "description": "",
+          "price": 8.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "92",
+          "name": "Sweet & Sour Pork Hong Kong Style",
+          "description": "",
+          "price": 7.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "93",
+          "name": "Sweet & Sour Chicken Balls",
+          "description": "8 pieces",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "curry",
+      "name": "Chinese Curry",
+      "note": "",
+      "items": [
+        {
+          "num": "94",
+          "name": "Chinese Chicken Curry",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "95",
+          "name": "Chinese Pork Curry",
+          "description": "",
+          "price": 7.99,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "96",
+          "name": "Chinese King Prawn Curry",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "97",
+          "name": "Chinese Beef Curry",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "98",
+          "name": "Chinese Special Curry",
+          "description": "Prawn, pork & chicken",
+          "price": 8.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "kung-po",
+      "name": "Kung Po",
+      "note": "",
+      "items": [
+        {
+          "num": "99",
+          "name": "Kung Po Chicken",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": true
+        },
+        {
+          "num": "100",
+          "name": "Kung Po Beef",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": true
+        },
+        {
+          "num": "101",
+          "name": "Kung Po Prawn",
+          "description": "",
+          "price": 8.29,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": true
+        }
+      ]
+    },
+    {
+      "id": "rice",
+      "name": "Rice",
+      "note": "",
+      "items": [
+        {
+          "num": "106",
+          "name": "Steamed Boiled Rice",
+          "description": "",
+          "price": 3.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "107",
+          "name": "Egg Fried Rice",
+          "description": "",
+          "price": 4.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "108",
+          "name": "Vegetable Fried Rice",
+          "description": "With egg",
+          "price": 6.49,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "109",
+          "name": "Chicken Fried Rice",
+          "description": "",
+          "price": 6.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "110",
+          "name": "Roast Pork Fried Rice",
+          "description": "",
+          "price": 6.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "111",
+          "name": "Beef Fried Rice",
+          "description": "",
+          "price": 6.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "112",
+          "name": "King Prawn Fried Rice",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "113",
+          "name": "Shredded Duck Fried Rice",
+          "description": "",
+          "price": 6.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "114",
+          "name": "Special Fried Rice",
+          "description": "Prawn, pork & chicken",
+          "price": 6.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "115",
+          "name": "Singapore Fried Rice",
+          "description": "Prawn, pork & chicken",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "116",
+          "name": "Vegetarian Singapore Fried Rice",
+          "description": "",
+          "price": 6.99,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "117",
+          "name": "Malaysia Fried Rice",
+          "description": "Prawn, pork & chicken",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "118",
+          "name": "Vegetarian Malaysia Fried Rice",
+          "description": "",
+          "price": 6.99,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "119",
+          "name": "Chicken Katsu Curry with Jasmine Rice",
+          "description": "",
+          "price": 13.99,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "120",
+          "name": "Teriyaki Chicken with Jasmine Rice",
+          "description": "",
+          "price": 13.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "chow-mein",
+      "name": "Chow Mein",
+      "note": "",
+      "items": [
+        {
+          "num": "121",
+          "name": "Plain Chow Mein",
+          "description": "",
+          "price": 4.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "122",
+          "name": "Vegetable Chow Mein",
+          "description": "",
+          "price": 5.99,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "123",
+          "name": "Chicken Chow Mein",
+          "description": "",
+          "price": 6.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "124",
+          "name": "Roast Pork Chow Mein",
+          "description": "",
+          "price": 6.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "125",
+          "name": "Beef Chow Mein",
+          "description": "",
+          "price": 6.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "126",
+          "name": "King Prawn Chow Mein",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "127",
+          "name": "Shredded Duck Chow Mein",
+          "description": "",
+          "price": 6.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "128",
+          "name": "Special Chow Mein",
+          "description": "Prawn, pork & chicken",
+          "price": 6.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "129",
+          "name": "Singapore Vermicelli Noodles",
+          "description": "Prawn, pork & chicken",
+          "price": 7.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "130",
+          "name": "Vegetarian Singapore Vermicelli Noodles",
+          "description": "With egg",
+          "price": 6.99,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "ramen",
+      "name": "Ramen",
+      "note": "",
+      "items": [
+        {
+          "num": "131",
+          "name": "Beef Ramen",
+          "description": "",
+          "price": 12.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "132",
+          "name": "Mixed Vegetable with Tofu and Mushroom Ramen",
+          "description": "",
+          "price": 10.99,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "chef-special",
+      "name": "Chef Special",
+      "note": "Fancy something that isn't on the menu? Ask us and we'll do our best to cook it.",
+      "items": [
+        {
+          "num": "133",
+          "name": "Yaki Udon with Vegetable",
+          "description": "",
+          "price": 11.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false,
+          "extras": [
+            {
+              "name": "Add chicken",
+              "price": 1.99
+            },
+            {
+              "name": "Add prawn",
+              "price": 2.99
+            }
+          ]
+        },
+        {
+          "num": "134",
+          "name": "Pad Thai with Tofu",
+          "description": "",
+          "price": 11.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false,
+          "extras": [
+            {
+              "name": "Add chicken",
+              "price": 1.99
+            },
+            {
+              "name": "Add prawn",
+              "price": 2.99
+            }
+          ]
+        },
+        {
+          "num": "135",
+          "name": "Green Chicken Curry with Jasmine Rice",
+          "description": "",
+          "price": 13.99,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "136",
+          "name": "Red Chicken Curry with Jasmine Rice",
+          "description": "",
+          "price": 13.99,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "137",
+          "name": "Yellow Veg Curry with Jasmine Rice",
+          "description": "",
+          "price": 13.99,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "138",
+          "name": "Braised Beef Brisket",
+          "description": "",
+          "price": 11.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false,
+          "extras": [
+            {
+              "name": "Jasmine rice",
+              "price": 1.49
+            }
+          ]
+        },
+        {
+          "num": "139",
+          "name": "Steamed Pork & Pickled Vegetables",
+          "description": "",
+          "price": 11.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false,
+          "extras": [
+            {
+              "name": "Jasmine rice",
+              "price": 1.49
+            }
+          ]
+        },
+        {
+          "num": "140",
+          "name": "Mao Braised Pork Belly",
+          "description": "",
+          "price": 11.49,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false,
+          "extras": [
+            {
+              "name": "Jasmine rice",
+              "price": 1.49
+            }
+          ]
+        },
+        {
+          "num": "141",
+          "name": "Scrambled Egg with Tomato",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false,
+          "extras": [
+            {
+              "name": "Jasmine rice",
+              "price": 1.49
+            }
+          ]
+        },
+        {
+          "num": "142",
+          "name": "Braised Aubergine & Garlic Chilli",
+          "description": "",
+          "price": 7.49,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false,
+          "extras": [
+            {
+              "name": "Jasmine rice",
+              "price": 1.49
+            }
+          ]
+        },
+        {
+          "num": "143",
+          "name": "Fried Shredded Pork & Pepper",
+          "description": "",
+          "price": 9.49,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false,
+          "extras": [
+            {
+              "name": "Jasmine rice",
+              "price": 1.49
+            }
+          ]
+        },
+        {
+          "num": "144",
+          "name": "Grilled Seabass Fillet with House Special Sauce",
+          "description": "",
+          "price": 11.99,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "sides",
+      "name": "Side Dishes",
+      "note": "",
+      "items": [
+        {
+          "num": "147",
+          "name": "Chips",
+          "description": "",
+          "price": 4.49,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "148",
+          "name": "Curry Chips",
+          "description": "",
+          "price": 4.99,
+          "vegetarian": true,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "149",
+          "name": "Chinese Tea Egg",
+          "description": "",
+          "price": 2.29,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false,
+          "options": [
+            {
+              "name": "1 piece",
+              "price": 2.29
+            },
+            {
+              "name": "2 pieces",
+              "price": 4.19
+            }
+          ]
+        },
+        {
+          "num": "150",
+          "name": "Spicy Pickled Cucumber with Garlic",
+          "description": "",
+          "price": 5.99,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false
+        },
+        {
+          "num": "151",
+          "name": "Shredded Potato Salad with Garlic",
+          "description": "",
+          "price": 4.49,
+          "vegetarian": true,
+          "spicy": true,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "sauces",
+      "name": "Sauces",
+      "note": "",
+      "items": [
+        {
+          "num": "102",
+          "name": "Curry Sauce",
+          "description": "",
+          "price": 1.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "103",
+          "name": "BBQ Sauce",
+          "description": "",
+          "price": 1.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "104",
+          "name": "Sweet & Sour Sauce",
+          "description": "",
+          "price": 1.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "105",
+          "name": "Homemade Chilli Oil",
+          "description": "",
+          "price": 1.99,
+          "vegetarian": false,
+          "spicy": true,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "cake",
+      "name": "Cake",
+      "note": "",
+      "items": [
+        {
+          "num": "152",
+          "name": "Gluten-Free Brownie",
+          "description": "",
+          "price": 3.5,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "153",
+          "name": "Oreo Brownie",
+          "description": "",
+          "price": 3.5,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "154",
+          "name": "Banana Cake",
+          "description": "",
+          "price": 3.5,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "155",
+          "name": "Flapjack",
+          "description": "",
+          "price": 2.7,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "156",
+          "name": "Vegan Chocolate Cake",
+          "description": "",
+          "price": 3.7,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "157",
+          "name": "Chiffon Pandan Cake",
+          "description": "",
+          "price": 3.5,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": "Soft Drinks",
+      "note": "",
+      "items": [
+        {
+          "num": "",
+          "name": "Coke / Diet Coke / Coke Zero",
+          "description": "330ml",
+          "price": 1.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "",
+          "name": "7-Up / Sprite / Fanta",
+          "description": "",
+          "price": 2.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "",
+          "name": "San Pellegrino Orange",
+          "description": "",
+          "price": 2.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "",
+          "name": "Elderflower Presse",
+          "description": "275ml",
+          "price": 2.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "",
+          "name": "Fentiman's Lemonade",
+          "description": "",
+          "price": 2.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "",
+          "name": "Ginger Beer",
+          "description": "",
+          "price": 1.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "",
+          "name": "Still Water",
+          "description": "330ml",
+          "price": 1.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        },
+        {
+          "num": "",
+          "name": "Sparkling Water",
+          "description": "330ml",
+          "price": 1.99,
+          "vegetarian": false,
+          "spicy": false,
+          "nuts": false
+        }
+      ]
+    }
+  ]
+}

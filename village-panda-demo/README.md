@@ -1,0 +1,29 @@
+# The Village Panda: concept redesign (DK Solutions)
+
+A concept demo for pitching a redesign to The Village Panda, 68 Belsize Lane, NW3.
+It is not their live site. Every page carries a "Concept demo" banner and is set to `noindex`.
+
+Static HTML/CSS/JS with no build step. Pages: `index.html`, `menu.html`, `about.html`, `contact.html`.
+
+## Run it
+The menu loads `data/menu.json` with `fetch`, so the site has to be served over HTTP. Opening the files directly with file:// won't work.
+
+    python3 -m http.server 8000   # then open http://localhost:8000
+
+You can deploy it to any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages) as-is.
+
+## Editing
+- **Menu:** `data/menu.json`. Sections, dishes, prices, flags (`vegetarian`, `spicy`, `nuts`), `extras`, `options`.
+  `featured` lists the dish numbers and photos shown on the home page.
+- **Hours, order link, phone:** the `SITE` object at the top of `js/site.js` (it drives the open/closed status).
+  The hours table and footer text are in the HTML.
+- **Photos:** `img/`. These are cropped from the restaurant's printed menu (about 240px wide), so they're
+  fine for a demo but should be replaced with proper photography for a real launch.
+
+## Things to confirm with the restaurant
+- #53 Fried Teriyaki Tofu with Bonito Flakes is marked (V) on the printed menu, but bonito is fish.
+  The demo does not mark it vegetarian.
+- #38b Mini Spring Rolls has no (V) on the printed menu.
+- 7-Up / Sprite / Fanta are £2.99 on the printed menu, but Coke is £1.99.
+- The printed menu's map says NW3 5BE; elsewhere it says NW3 5BJ (5BJ used here).
+- Free delivery over £15 within 2 miles and delivery from 4:30pm come from the printed menu.
