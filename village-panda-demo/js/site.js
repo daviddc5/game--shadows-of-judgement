@@ -81,6 +81,8 @@ function initNav() {
 /* ---------- menu data ---------- */
 let menuPromise;
 function loadMenu() {
+  // A single-file preview build inlines the menu as window.__MENU.
+  if (window.__MENU) menuPromise ??= Promise.resolve(window.__MENU);
   menuPromise ??= fetch("data/menu.json").then((r) => {
     if (!r.ok) throw new Error(`menu.json ${r.status}`);
     return r.json();

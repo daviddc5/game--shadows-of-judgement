@@ -38,3 +38,9 @@ You can deploy it to any static host (Netlify, Vercel, GitHub Pages, Cloudflare 
 - Their current site lists the email info@oliversvillagecafe.com, which looks like a different business.
   It's left off the demo. Ask which email they want to use.
 - Their current site says "Follow us @thevillagepandabelsize", but the Instagram handle is @the_village_panda_belsize.
+
+## Single-file preview
+`village-panda-preview.html` is the whole site (all four pages, menu, photos and fonts) in one file that opens
+straight from disk or as an email attachment. Rebuild it after any change with:
+
+    python3 tools/bundle.py . village-panda-preview.html
