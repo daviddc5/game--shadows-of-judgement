@@ -3,7 +3,14 @@
 A concept demo for pitching a redesign to The Village Panda, 68 Belsize Lane, NW3.
 It is not their live site. Every page carries a "Concept demo" banner and is set to `noindex`.
 
-Static HTML/CSS/JS with no build step. Pages: `index.html`, `menu.html`, `about.html`, `contact.html`.
+Static HTML/CSS/JS with no build step. Fonts (Instrument Sans and Instrument Serif, SIL OFL) are self-hosted in `fonts/`.
+
+## Design direction
+Homely, generous, neighbourly: the counter and the printed menu. Their own brand stays (panda logo, logo green,
+takeaway red), with red used only for ordering. The signature detail is the dish number ("No. 129"), shown
+wherever a dish appears, the way people order on the phone. The menu is laid out like their printed one, with
+numbers, dotted lines to the price and the (V), chilli and (N) markers. The design passes followed
+[unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (@heydamir), CC BY 4.0. Pages: `index.html`, `menu.html`, `about.html`, `contact.html`.
 
 ## Run it
 The menu loads `data/menu.json` with `fetch`, so the site has to be served over HTTP. Opening the files directly with file:// won't work.
