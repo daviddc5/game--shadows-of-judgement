@@ -116,7 +116,7 @@ async function renderFeatured() {
       if (!hit) return "";
       const { item, section } = hit;
       return `<a class="dish-card" href="menu.html#${esc(section.id)}">
-        <img src="${esc(f.image)}" alt="${esc(item.name)}" loading="lazy" width="240" height="180">
+        <img src="${esc(f.image)}" alt="${esc(item.name)}" loading="lazy" width="1000" height="1000">
         <div class="body">
           <span class="cat">${esc(section.name)}</span>
           <div class="row"><h3>${esc(item.name)}</h3><span class="price">${money(item.price)}</span></div>

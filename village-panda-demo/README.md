@@ -17,8 +17,9 @@ You can deploy it to any static host (Netlify, Vercel, GitHub Pages, Cloudflare 
   `featured` lists the dish numbers and photos shown on the home page.
 - **Hours, order link, phone:** the `SITE` object at the top of `js/site.js` (it drives the open/closed status).
   The hours table and footer text are in the HTML.
-- **Photos:** `img/`. These are cropped from the restaurant's printed menu (about 240px wide), so they're
-  fine for a demo but should be replaced with proper photography for a real launch.
+- **Photos and logo:** `img/`. The logo and most photos come from the gallery on their current Wix site
+  (resized to 1000px). Three dish photos (`duck`, `porkbelly`, `sweetsour`) are small crops from the printed
+  menu and should be replaced with proper photos before launch.
 
 ## Things to confirm with the restaurant
 - #53 Fried Teriyaki Tofu with Bonito Flakes is marked (V) on the printed menu, but bonito is fish.
@@ -27,3 +28,6 @@ You can deploy it to any static host (Netlify, Vercel, GitHub Pages, Cloudflare 
 - 7-Up / Sprite / Fanta are £2.99 on the printed menu, but Coke is £1.99.
 - The printed menu's map says NW3 5BE; elsewhere it says NW3 5BJ (5BJ used here).
 - Free delivery over £15 within 2 miles and delivery from 4:30pm come from the printed menu.
+- Their current site lists the email info@oliversvillagecafe.com, which looks like a different business.
+  It's left off the demo. Ask which email they want to use.
+- Their current site says "Follow us @thevillagepandabelsize", but the Instagram handle is @the_village_panda_belsize.

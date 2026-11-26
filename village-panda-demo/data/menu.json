@@ -4,6 +4,18 @@
   "allergenNotice": "Our food may contain these 14 allergens: celery, cereals containing gluten, crustaceans, eggs, fish, lupin, milk, molluscs, mustard, nuts, peanuts, soya, sesame seeds and sulphur dioxide. If you have an allergy, please tell us when you order.",
   "featured": [
     {
+      "num": "11",
+      "image": "img/salt-pepper-chicken.jpg"
+    },
+    {
+      "num": "36",
+      "image": "img/dumplings-chilli.jpg"
+    },
+    {
+      "num": "129",
+      "image": "img/singapore-noodles.jpg"
+    },
+    {
       "num": "20",
       "image": "img/duck.jpg"
     },
@@ -12,20 +24,8 @@
       "image": "img/porkbelly.jpg"
     },
     {
-      "num": "36",
-      "image": "img/dumplings.jpg"
-    },
-    {
       "num": "90",
       "image": "img/sweetsour.jpg"
-    },
-    {
-      "num": "8",
-      "image": "img/satay.jpg"
-    },
-    {
-      "num": "80",
-      "image": "img/kingprawn.jpg"
     }
   ],
   "sections": [
