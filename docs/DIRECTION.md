@@ -228,12 +228,18 @@ picked for its Death Note feel.
 
 ## Where things stand (handoff, 11 Dec 2026)
 
-**Branch `claude/longer-games-direction-e9aoos`** (not merged into `main`, so
-not on the live Cloud Run game) holds: longer games (meter 0–200, verdict
-after turn 20), one passive ability per character (Hunch, Patience), ally
-cards (Dr. Lin, Vera), and the itch.io playtest build (`npm run build:itch`,
-single player only; steps in [DEPLOYMENT.md](DEPLOYMENT.md)). The owner has
-played it a lot and is happy with it. Merging into `main` is the owner's call.
+**In `main`** (merged in PR #27): longer games (meter 0–200, verdict after
+turn 20), one passive ability per character (Hunch, Patience) and ally cards
+(Dr. Lin, Vera). The owner has played it a lot and is happy with it.
+
+**Still only on branch `claude/longer-games-direction-e9aoos`** (merging is the
+owner's call): the itch.io playtest build (`npm run build:itch`, single player
+only; steps in [DEPLOYMENT.md](DEPLOYMENT.md)), the grill-me skill and
+`docs/specs/`, the itch release spec
+([specs/itch-playtest-release.md](specs/itch-playtest-release.md)), the
+code-drawn tag portraits and the removal of the AI-made music. The owner's
+private playable page (a claude.ai artifact, "Shadows of Judgment") was
+updated with this build on 11 Dec 2026.
 
 **Current goal: earn money from the game eventually. The plan agreed so far:**
 
