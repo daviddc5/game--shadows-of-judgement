@@ -158,9 +158,13 @@ character-select screen and on an Abilities page in the rules. Deniz has
 Giovanni has **Patience** (Waiting saves +1 more energy: calm and
 calculating). Both feed the energy read. Signature cards are the next step
 (see COLLECTION_AND_SHOP.md). Current
-roster: Deniz Kaya (Detective) and Giovanni Santoro (Vigilante). Draft
-AI-made portraits for two more characters (Mara Vale, Wren) are kept in
-`art/drafts/` but not used: the owner is holding off on adding more AI art.
+roster: Deniz Kaya (Detective) and Giovanni Santoro (Vigilante). Their
+portraits are **placeholder ink silhouettes drawn in code**
+(`scripts/make-portraits.mjs`, Dec 2026): Deniz in profile with messy hair
+before a case board joined with red string, Giovanni with slicked-back hair, a
+dark suit and the red tie before a rainy window. They replaced the AI-made
+portraits for the itch.io playtest. The AI-made portraits, and drafts for two
+more characters (Mara Vale, Wren), are kept in `art/drafts/`, not shipped.
 
 Card art: the owner tried AI-generated card art and didn't like it (it looked
 "AI-ish"). Cards keep their placeholders until the owner learns to draw or works
@@ -177,10 +181,11 @@ delivering justice, each reading the other), and the blackletter was already
 picked for its Death Note feel.
 
 - **No AI art in the shipped game.** AI is fine for ideas in words and for
-  brainstorming, not for images that are copied or traced. The current
-  portraits and music are AI-made (most likely with Gemini: the portraits
-  carry its sparkle watermark) and should be replaced before a paid release.
-  The portrait prompts are in `design-notes/CharacterDesignNotes.MD`.
+  brainstorming, not for images that are copied or traced. The portraits are
+  now code-drawn silhouettes and the card art and sound effects are made by
+  code, so **only the music is AI-made** (Gemini); it should be replaced before
+  a paid release. The old AI portraits' prompts are in
+  `design-notes/CharacterDesignNotes.MD`.
 - **The owner is learning to draw** in this style (paper and ink first,
   digital later), alongside working on the game, with the game as the main
   focus. Art comes in as it's ready.
@@ -326,8 +331,8 @@ changes (the online flow was last tested headlessly before the fanned hand).
    [COLLECTION_AND_SHOP.md](COLLECTION_AND_SHOP.md).
 5. **Art.** See "Art style" above: gothic manga, drawn by the owner as they
    learn, or commissioned. Card art is placeholder until then. Avoid AI art in
-   anything sold: the portraits and the music are AI-made, which matters for a
-   paid release or crowdfunding.
+   anything sold: the music is still AI-made (the portraits were replaced by
+   code-drawn silhouettes), which matters for a paid release or crowdfunding.
 6. **Commercial path** (owner's question): too early to crowdfund. First build
    an audience (itch.io page, short clips, a Discord), real art and more
    content, then a Steam page with wishlists, then crowdfunding or a publisher.

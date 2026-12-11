@@ -1,6 +1,6 @@
 # itch.io playtest release
 
-**Status:** Agreed
+**Status:** Building (portraits done on `claude/longer-games-direction-e9aoos`)
 **Grilled:** 11 Dec 2026
 
 ## Goal
@@ -185,8 +185,13 @@ usually asks for a platform tag and a feedback request).
 
 - Drawn by code, like the card art placeholders: ink-black silhouettes on the
   page colour, mostly black and white with the one touch of red.
-  - **Deniz Kaya (Detective):** coat with a turned-up collar and a hat.
-  - **Giovanni Santoro (Vigilante):** hooded.
+  - **Deniz Kaya (Detective):** in profile, messy hair, plain white shirt,
+    before a case board joined with red string.
+  - **Giovanni Santoro (Vigilante):** in profile, slicked-back hair, dark suit
+    and the red tie, before a rainy window over the city.
+  - (These keep the old portraits' recognisable traits rather than the coat
+    and hood first suggested.) Built in `scripts/make-portraits.mjs`, written
+    to `public/assets/images/portraits/`.
   - Moods: at least `neutral`; the battle screen already switches portraits by
     mood (`portraitKey` in `src/case/characters.js`, `winning` falls back to
     `neutral`). If cheap, add a `winning` and `losing` variant (for example a
@@ -231,7 +236,9 @@ usually asks for a platform tag and a feedback request).
 ## Out of scope
 
 - Scripting the tutorial (next, if testers struggle).
-- Replacing the music (stays AI-made and disclosed for now).
+- Replacing the music: stays AI-made and disclosed for now. The owner is
+  reconsidering removing it so the build has no AI content at all (see Open
+  questions).
 - Naming the final art style in public (the owner is still deciding).
 - A feedback link or analytics inside the game.
 - A Discord server, Steam page, donations or payments.
@@ -250,6 +257,10 @@ usually asks for a platform tag and a feedback request).
   a full headless playtest finishes with no page errors.
 
 ## Open questions
+
+- **Music:** keep the AI theme (disclosed), ship with sound effects only, or
+  swap in a licensed track. If it goes, drop the music lines from the page
+  text and posts and untick the AI disclosure.
 
 - The final page text is for the owner to read and adjust before publishing.
 - Which card-game Discords to post in (the owner knows the communities).
