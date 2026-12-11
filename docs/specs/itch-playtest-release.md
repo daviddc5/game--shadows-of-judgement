@@ -182,9 +182,12 @@ usually asks for a platform tag and a feedback request).
 ### Placeholder portraits (replace the AI portraits)
 
 - **Case-file tags** drawn in code: each character's initial in blackletter on
-  a shipping tag in their side's colours, tied on with the red string. Deniz:
-  paper tag, ink D, "DETECTIVE", "FILE No. 01". Giovanni: ink tag, paper G,
-  "VIGILANTE", "FILE No. 02". No face is drawn.
+  a shipping tag in their side's colours, tied on with the red string and
+  underlined in red. Deniz: paper tag, ink D. Giovanni: ink tag, paper G. No
+  face is drawn, and no small print: the letter fills the tag so it reads at
+  phone size (a first version with "DETECTIVE" and "FILE No." lettering was
+  hard to read small). The owner picked blackletter over an upright EB
+  Garamond letter (`PORTRAIT_FONT=garamond` in the script makes that one).
 - Tried and dropped: detailed profile silhouettes, then simple front-on
   silhouettes (both looked off to the owner). The owner liked the AI
   portraits but chose not to ship them (see DIRECTION.md, "Art style").

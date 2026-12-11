@@ -15,7 +15,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "assets", "images", "portraits");
+const OUT = process.env.PORTRAIT_OUT || join(dirname(fileURLToPath(import.meta.url)), "..", "public", "assets", "images", "portraits");
 
 const PAPER = "#f4f2ec";
 const INK = "#111111";
@@ -46,32 +46,41 @@ const background = `
   <rect width="1024" height="1024" fill="${PAPER}"/>
   <rect width="1024" height="1024" fill="url(#dots)" mask="url(#edges)" opacity="0.75"/>`;
 
-function tag({ letter, label, file, dark }) {
+// The letter is set in blackletter by default; PORTRAIT_FONT=garamond sets it
+// in upright EB Garamond instead (easier to read).
+const LETTER_FONT =
+  process.env.PORTRAIT_FONT === "garamond"
+    ? `font-family="EB Garamond" font-weight="600" font-size="700"`
+    : `font-family="UnifrakturMaguntia" font-size="760"`;
+
+/**
+ * A big tag that fills the portrait, so the initial stays readable when the
+ * portrait is shown small (124 px in battle): no small print on it.
+ */
+function tag({ letter, dark }) {
   const card = dark ? INK : "#fbfaf6";
   const text = dark ? PAPER : INK;
   // A shipping tag: clipped top corners and a reinforced hole for the string.
-  const shape = "M 262 150 L 762 150 L 842 250 L 842 900 L 182 900 L 182 250 Z";
+  const shape = "M 220 80 L 804 80 L 930 206 L 930 980 L 94 980 L 94 206 Z";
+  const baseline = process.env.PORTRAIT_FONT === "garamond" ? 800 : 830;
   return `${background}
-  <g transform="rotate(-4 512 525)">
-    <path d="${shape}" fill="${card}" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>
-    <path d="${shape}" fill="none" stroke="${text}" stroke-width="3" transform="translate(512 525) scale(0.94) translate(-512 -525)" stroke-linejoin="round"/>
-    <circle cx="512" cy="222" r="34" fill="none" stroke="${text}" stroke-width="8"/>
-    <circle cx="512" cy="222" r="20" fill="${PAPER}" stroke="${INK}" stroke-width="3"/>
-    <text x="512" y="320" text-anchor="middle" font-family="EB Garamond" font-weight="600" font-size="44" letter-spacing="10" fill="${text}">${label}</text>
-    <line x1="292" y1="350" x2="732" y2="350" stroke="${RED}" stroke-width="8"/>
-    <text x="512" y="770" text-anchor="middle" font-family="UnifrakturMaguntia" font-size="470" fill="${text}">${letter}</text>
-    <line x1="292" y1="808" x2="732" y2="808" stroke="${text}" stroke-width="3"/>
-    <text x="512" y="862" text-anchor="middle" font-family="EB Garamond" font-weight="600" font-size="40" letter-spacing="8" fill="${text}">${file}</text>
+  <g transform="rotate(-2 512 530)">
+    <path d="${shape}" fill="${card}" stroke="${INK}" stroke-width="14" stroke-linejoin="round"/>
+    <path d="${shape}" fill="none" stroke="${text}" stroke-width="5" transform="translate(512 530) scale(0.93) translate(-512 -530)" stroke-linejoin="round"/>
+    <circle cx="512" cy="150" r="36" fill="none" stroke="${text}" stroke-width="10"/>
+    <circle cx="512" cy="150" r="21" fill="${PAPER}" stroke="${INK}" stroke-width="3"/>
+    <text x="512" y="${baseline}" text-anchor="middle" ${LETTER_FONT} fill="${text}">${letter}</text>
+    <line x1="300" y1="890" x2="724" y2="890" stroke="${RED}" stroke-width="16" stroke-linecap="round"/>
   </g>
-  <!-- The string loops through the hole (its centre is at about 491, 223 once the tag is turned). -->
-  <path d="M 330 30 C 400 70 470 150 482 214 M 720 24 C 640 70 540 150 500 214" fill="none" stroke="${RED}" stroke-width="12" stroke-linecap="round"/>
-  <path d="M 482 214 Q 491 236 500 214" fill="none" stroke="${RED}" stroke-width="12" stroke-linecap="round"/>
+  <!-- The string loops through the hole (its centre is at about 499, 150 once the tag is turned). -->
+  <path d="M 380 14 C 430 50 480 100 489 142 M 640 14 C 590 50 520 100 509 142" fill="none" stroke="${RED}" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 489 142 Q 499 164 509 142" fill="none" stroke="${RED}" stroke-width="14" stroke-linecap="round"/>
   ${frame}`;
 }
 
 const PORTRAITS = {
-  "deniz-neutral": () => tag({ letter: "D", label: "DETECTIVE", file: "FILE No. 01" }),
-  "giovanni-neutral": () => tag({ letter: "G", label: "VIGILANTE", file: "FILE No. 02", dark: true }),
+  "deniz-neutral": () => tag({ letter: "D" }),
+  "giovanni-neutral": () => tag({ letter: "G", dark: true }),
 };
 
 const FONTS_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "node_modules", "@fontsource");

@@ -165,7 +165,9 @@ roster: Deniz Kaya (Detective) and Giovanni Santoro (Vigilante). Their
 portraits are **placeholder case-file tags drawn in code**
 (`scripts/make-portraits.mjs`, Dec 2026): each character's initial in
 blackletter on a tag in their side's colours (paper D for Deniz, ink G for
-Giovanni), tied on with red string. Code-drawn silhouettes were tried first
+Giovanni), tied on with red string, with no small print so the letter reads at
+phone size. The owner chose blackletter here over upright EB Garamond: the
+initial is decoration, since the name is always written beside it. Code-drawn silhouettes were tried first
 and looked off to the owner; no face is drawn until the owner's art exists. They replaced the AI-made
 portraits for the itch.io playtest. The AI-made portraits, and drafts for two
 more characters (Mara Vale, Wren), are kept in `art/drafts/`, not shipped.
