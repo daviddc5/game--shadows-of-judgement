@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><style>
+@font-face{font-family:Black;src:url(../../../node_modules/@fontsource/unifrakturmaguntia/files/unifrakturmaguntia-latin-400-normal.woff2)}
+@font-face{font-family:Gara;font-weight:400;src:url(../../../node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2)}
+@font-face{font-family:Gara;font-weight:600;src:url(../../../node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-600-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;width:630px;height:500px;background:#f4f2ec;color:#111;font-family:Gara;overflow:hidden;position:relative}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#111 1.1px,transparent 1.3px);background-size:9px 9px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 55%,transparent 45%,#000 100%);opacity:.55}
+.frame{position:absolute;inset:10px;border:6px solid #111}
+h1{position:absolute;top:34px;width:100%;text-align:center;margin:0;font-family:Black;font-weight:400;font-size:56px;line-height:1}
+.sub{position:absolute;top:106px;width:100%;text-align:center;font-weight:600;font-size:22px;letter-spacing:.5px}
+.duel{position:absolute;top:160px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:34px}
+.duel img{width:172px;height:172px;display:block}
+.duel .vs{font-weight:600;font-size:44px;color:#c1121f}
+.who{text-align:center;font-weight:600;font-size:21px;margin-top:6px}
+.meter{position:absolute;left:70px;right:70px;top:410px}
+.bar{height:16px;border:3px solid #111;background:#fff;position:relative}
+.fill{position:absolute;left:50%;top:0;bottom:0;width:22%;background:#111}
+.needle{position:absolute;left:72%;top:-14px;width:5px;height:40px;background:#c1121f}
+.lab{display:flex;justify-content:space-between;font-weight:600;font-size:19px;margin-bottom:4px}
+</style></head><body>
+<div class="dots"></div><div class="frame"></div>
+<h1>Shadows of Judgment</h1>
+<div class="sub">Both pick at once. Read them first.</div>
+<div class="duel">
+  <div><img src="../../../public/assets/images/portraits/deniz-neutral.png"><div class="who">The Detective</div></div>
+  <div class="vs">vs</div>
+  <div><img src="../../../public/assets/images/portraits/giovanni-neutral.png"><div class="who">The Vigilante</div></div>
+</div>
+<div class="meter"><div class="lab"><span>Escape</span><span>Capture</span></div><div class="bar"><div class="fill"></div><div class="needle"></div></div></div>
+</body></html>

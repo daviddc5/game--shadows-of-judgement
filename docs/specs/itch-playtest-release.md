@@ -268,7 +268,8 @@ usually asks for a platform tag and a feedback request).
    themes and at High contrast and Larger text. Show the owner.
 3. `npm run build:itch`; confirm the zip has no files from `art/drafts/`, no
    AI images and no music (list its contents). Done for the portraits and music.
-4. Make the page media (cover, 4 screenshots, GIF) into `marketing/itch/`.
+4. ~~Make the page media (cover, 4 screenshots, GIF) into `marketing/itch/`.~~
+   Done: cover, 5 screenshots, a GIF and an MP4 (see `marketing/itch/README.md`).
 5. Push the branch and open a pull request for the owner; don't merge.
 6. Owner: create the Google Form from "Feedback form" above and paste its link
    into the page text and posts.
