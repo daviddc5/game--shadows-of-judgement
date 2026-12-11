@@ -42,6 +42,13 @@ headlessly, saves screenshots, and prints the result and any page errors. In a
 Claude Code cloud container, set `CHROMIUM_PATH=/opt/pw-browsers/chromium`.
 Dev builds expose `window.__game` and `window.__caseScene` for this.
 
+## Specs
+
+Bigger features get a spec in [docs/specs/](docs/specs/) before they are
+built. When the owner says "grill me" (or asks to plan a big feature), use the
+`grill-me` skill: interview them one question at a time, then write the spec.
+Build from the spec when one exists.
+
 ## Working style the owner prefers
 
 - Simpler rules with more reads, not more stats.
