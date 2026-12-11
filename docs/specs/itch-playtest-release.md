@@ -31,12 +31,13 @@ the itch page text, the tester posts, the feedback form, and when we review.
 - **Portraits:** the AI-made portraits (Deniz neutral and alternate, Giovanni
   neutral) are replaced by **code-drawn ink silhouettes** before release
   (see Screens, art and sound).
-- **Music:** the AI-made duel theme ("The Winning Hand", Gemini) stays for now,
-  disclosed.
-- After this, the only generative-AI asset in the build is the music. Card
-  art placeholders are drawn by code (`src/ui/cardArtPlaceholder.js`) and the
-  sound effects are code-made (`scripts/make-sfx.mjs`); neither is generative
-  AI. Keep it that way: no AI images enter the build.
+- **Music:** none. The AI-made duel theme ("The Winning Hand", Gemini) is
+  removed (moved to `art/drafts/`); the game plays its code-made sound effects
+  only. The ♪ button stays as a mute for all sound.
+- So the build has **no generative-AI content**: portraits are code-drawn
+  silhouettes, card art placeholders are drawn by code
+  (`src/ui/cardArtPlaceholder.js`) and the sound effects are code-made
+  (`scripts/make-sfx.mjs`). Keep it that way.
 
 ## itch.io settings
 
@@ -44,7 +45,7 @@ the itch page text, the tester posts, the feedback form, and when we review.
   browser".
 - Embed: 450 × 800 viewport, Mobile friendly, portrait, fullscreen button.
 - Pricing: **No payments.**
-- AI disclosure: yes, for **music only**.
+- AI disclosure: **none** (no AI-made content in the build).
 - Visibility: Draft or Restricted first, check on desktop and a phone, then
   Public.
 - Classification: Game; genre Card Game (also Strategy); tags such as
@@ -89,10 +90,9 @@ Builder: use this as written; only fill in the form link. The owner may edit.
 > form: **[feedback form link]**. Or just leave a comment below. Knowing what
 > confused you or made you stop helps most.
 >
-> **A note on art and music:** the portraits and card art are simple
-> placeholders drawn in code while I learn to draw the real art myself. The
-> music is AI-generated and is a placeholder too; it will be replaced before
-> any paid release.
+> **A note on the art:** the portraits and card art are simple placeholders
+> drawn in code while I learn to draw the real art myself. There's no music
+> yet, just sound effects.
 
 ## Feedback form (Google Form)
 
@@ -100,7 +100,7 @@ Title: "Shadows of Judgment playtest". Two minutes, all optional except 1–4.
 
 1. Did you play the tutorial? (Yes / I skipped it / I didn't see it)
 2. After the tutorial, how clear were the rules? (1 = lost, 5 = clear)
-3. Did you ever guess what the AI would play, and get it right? (Often /
+3. Did you ever guess what the computer would play, and get it right? (Often /
    Sometimes / Never)
 4. How many matches did you play? (1 / 2–3 / 4 or more)
 5. What confused you, or made you stop? (paragraph)
@@ -131,15 +131,14 @@ usually asks for a platform tag and a feedback request).
 > energy, guess their move, and push the case your way. Counter beats Power,
 > Bait beats Counter, Ambush beats Waiting, so every turn is a read.
 >
-> It's free in the browser (works on a phone), single player against an AI,
+> It's free in the browser (works on a phone), single player against the computer,
 > about 10 minutes a match. Start with the tutorial.
 >
 > Play: **[itch link]**
 > Two-minute feedback form: **[form link]**
 >
-> The art is placeholder (drawn in code) and the music is AI-generated for
-> now. I'm mostly after: did the rules make sense, and did you want to play
-> another match?
+> The art is placeholder (drawn in code) and there's no music yet. I'm mostly
+> after: did the rules make sense, and did you want to play another match?
 
 ### itch.io forum (playtesting / release announcements board)
 
@@ -157,14 +156,13 @@ usually asks for a platform tag and a feedback request).
 > Power, Bait punishes Counter, Ambush punishes Waiting. When they've banked
 > 7 energy, is the Power card coming, or is that what they want you to think?
 >
-> What's in this build: a tutorial, single player against an AI that only
+> What's in this build: a tutorial, single player against a computer opponent that only
 > reads what you could read, two characters with their own abilities, and
 > ally cards. It plays in the browser on a phone or a computer, about 10
 > minutes a match.
 >
-> It's early: the art is placeholder drawn in code, the music is AI-generated
-> (to be replaced before any paid release), and the story cases are still to
-> come.
+> It's early: the art is placeholder drawn in code, there's no music yet
+> (sound effects only), and the story cases are still to come.
 >
 > Play: **[itch link]**
 > Feedback form (two minutes): **[form link]**, or reply here. I'd especially
@@ -223,6 +221,9 @@ usually asks for a platform tag and a feedback request).
 
 ## Edge cases
 
+- **Wording:** say "the computer" or "a computer opponent", not "an AI", on
+  the page and in posts: on itch.io "AI" reads as generative AI.
+
 - **Larger text sizes / High contrast:** silhouettes must stay readable as
   shapes at High contrast (no mid-greys that turn black or white).
 - **Phone:** check the itch embed on a real phone before going Public
@@ -236,9 +237,7 @@ usually asks for a platform tag and a feedback request).
 ## Out of scope
 
 - Scripting the tutorial (next, if testers struggle).
-- Replacing the music: stays AI-made and disclosed for now. The owner is
-  reconsidering removing it so the build has no AI content at all (see Open
-  questions).
+- New music (a track the owner owns or licenses comes later).
 - Naming the final art style in public (the owner is still deciding).
 - A feedback link or analytics inside the game.
 - A Discord server, Steam page, donations or payments.
@@ -252,15 +251,12 @@ usually asks for a platform tag and a feedback request).
   confusions (Q5), phone vs computer (Q6). Pick the next work from that
   (likely scripting the tutorial or polishing the first minutes), not new
   features.
-- Before release: the zip has no AI images in it (only the music), silhouettes
+- Before release: the zip has no AI-made images or music in it, silhouettes
   look right in screenshots of character select, the battle and a cut-in, and
   a full headless playtest finishes with no page errors.
 
 ## Open questions
 
-- **Music:** keep the AI theme (disclosed), ship with sound effects only, or
-  swap in a licensed track. If it goes, drop the music lines from the page
-  text and posts and untick the AI disclosure.
 
 - The final page text is for the owner to read and adjust before publishing.
 - Which card-game Discords to post in (the owner knows the communities).
@@ -269,16 +265,13 @@ usually asks for a platform tag and a feedback request).
 
 ## Tasks
 
-1. Build the silhouette portraits for Deniz and Giovanni (code-made, same
-   `files` slots), and move the AI portraits out of `public/` into
-   `art/drafts/`. Update `characters.js` comments, `DIRECTION.md`
-   ("Characters" and "Art style": portraits are now code-drawn placeholders;
-   only the music is AI-made) and the AI note in `docs/DEPLOYMENT.md`.
+1. ~~Build the silhouette portraits for Deniz and Giovanni and move the AI
+   portraits and music out of the build; update the docs.~~ Done.
 2. Check them: `npm test`, then `scripts/playtest.mjs` for both sides, with
    screenshots of character select, the battle, a cut-in, in Light and Dark
    themes and at High contrast and Larger text. Show the owner.
-3. `npm run build:itch`; confirm the zip has no files from `art/drafts/` and
-   no AI images (list its contents).
+3. `npm run build:itch`; confirm the zip has no files from `art/drafts/`, no
+   AI images and no music (list its contents). Done for the portraits and music.
 4. Make the page media (cover, 4 screenshots, GIF) into `marketing/itch/`.
 5. Push the branch and open a pull request for the owner; don't merge.
 6. Owner: create the Google Form from "Feedback form" above and paste its link

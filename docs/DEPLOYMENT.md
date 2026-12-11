@@ -216,10 +216,10 @@ To publish it (itch.io's dashboard, "Create new project"):
 3. **Pricing:** "No payments" or "Donations" for a playtest.
 4. **Page text:** say it is an early playtest with placeholder art, and ask for
    feedback (comments, a short form or a Discord link).
-5. **AI disclosure:** the music is AI-made (Gemini; see
-   `public/assets/audio/README.md`), so declare it where the project page
-   asks. Everything else is made by code (portraits, card art, sound effects);
-   if the music is removed or replaced, the disclosure goes too.
+5. **AI disclosure:** none needed. The build has no AI-made content: the
+   portraits, card art and sound effects are made by code, and the AI-made
+   music was removed. If AI-made content is ever added back, declare it where
+   the project page asks.
 6. Start as **Draft** or **Restricted** to check it in the browser and on a
    phone, then make it **Public**.
 

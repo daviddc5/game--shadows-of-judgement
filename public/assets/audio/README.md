@@ -1,15 +1,12 @@
 # Audio
 
-- `duel-theme.mp3`: "The Winning Hand", the owner's theme for the battle
-  screen, generated with Google's Gemini (music generation). Credit: "Music
-  generated with Gemini." Google's terms (see the Gemini Apps terms and the
-  Generative AI additional terms) apply; check them if the use changes, for
-  example for a paid release. The source is a 2:51 track; this copy has the
-  silent tail trimmed, a 1.2 s fade-out so it loops back into its intro, and is
-  normalised to about -17 LUFS (128 kbps MP3). It loops while a match is on
-  (see `src/audio.js`); the ♪ button next to the help button mutes it, and the
-  choice is saved on the device. It replaced an earlier theme, "Briefcase And
-  Bullet".
+- **No music for now.** The duel theme ("The Winning Hand") was generated with
+  Google's Gemini, so it was taken out of the build for the itch.io playtest
+  (the game ships with no AI-made content). It is kept, unshipped, as
+  `art/drafts/duel-theme-ai.mp3`. To add music back, put a track you own or
+  have a licence for here and set `DUEL_THEME_FILE` in `src/audio.js` to its
+  path. It loops while a match is on; aim for about -17 LUFS, 128 kbps MP3,
+  with any silent tail trimmed so it loops cleanly.
 
 ## Sound effects (`sfx/`)
 

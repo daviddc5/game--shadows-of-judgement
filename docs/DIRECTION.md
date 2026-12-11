@@ -130,10 +130,13 @@ for a card is one image plus `art: "<name>"` on the card: see
 
 ### Music
 
-The battle screen plays the owner's duel theme ("The Winning Hand") in a loop
-(`public/assets/audio/`, see its README), with a ♪ mute button that is saved on
-the device. Browsers only allow sound after a tap, so it starts on the first
-tap. Code-made music was tried (synthesised and sample-based, in
+**No music for now (Dec 2026).** The battle screen played the owner's duel
+theme ("The Winning Hand") in a loop, but it was AI-made (Gemini), so the
+owner took it out for the itch.io playtest to ship with no AI content; it is
+kept in `art/drafts/`. The music code stays: put a track the owner owns in
+`public/assets/audio/` and set `DUEL_THEME_FILE` in `src/audio.js`. The ♪
+button mutes all game sound and is saved on the device. Browsers only allow
+sound after a tap, so music starts on the first tap. Code-made music was tried (synthesised and sample-based, in
 `scratchpad` experiments) and dropped: it sounded goofy next to a real
 composition. Sound effects (select tick, card dealt onto felt, flip and
 reveal drum hit, wait charge, whoosh, impact, grind, break, cut-in sting,
@@ -181,10 +184,11 @@ delivering justice, each reading the other), and the blackletter was already
 picked for its Death Note feel.
 
 - **No AI art in the shipped game.** AI is fine for ideas in words and for
-  brainstorming, not for images that are copied or traced. The portraits are
-  now code-drawn silhouettes and the card art and sound effects are made by
-  code, so **only the music is AI-made** (Gemini); it should be replaced before
-  a paid release. The old AI portraits' prompts are in
+  brainstorming, not for images that are copied or traced. Since Dec 2026 the
+  build has **no AI-made content**: the portraits are code-drawn silhouettes,
+  the card art and sound effects are made by code, and the AI-made music was
+  removed (kept with the old AI portraits in `art/drafts/`, not shipped).
+  Keep it that way. The old portraits' prompts are in
   `design-notes/CharacterDesignNotes.MD`.
 - **The owner is learning to draw** in this style (paper and ink first,
   digital later), alongside working on the game, with the game as the main
@@ -232,7 +236,8 @@ played it a lot and is happy with it. Merging into `main` is the owner's call.
 
 1. **Now: a free playtest on itch.io.** The zip is built; the owner uploads it
    (HTML project, portrait 450 × 800, mobile friendly, "early playtest,
-   placeholder art, feedback wanted", AI disclosure for portraits and music).
+   placeholder art, feedback wanted"; no AI content, so no AI disclosure).
+   Page text and posts: [specs/itch-playtest-release.md](specs/itch-playtest-release.md).
    Then post it on r/playmygame, the itch.io forum and card-game Discords.
 2. **Learn from 10–20 strangers:** do they understand the rules from the
    tutorial, do the reads click, do they play a second match? Game work in
@@ -331,8 +336,8 @@ changes (the online flow was last tested headlessly before the fanned hand).
    [COLLECTION_AND_SHOP.md](COLLECTION_AND_SHOP.md).
 5. **Art.** See "Art style" above: gothic manga, drawn by the owner as they
    learn, or commissioned. Card art is placeholder until then. Avoid AI art in
-   anything sold: the music is still AI-made (the portraits were replaced by
-   code-drawn silhouettes), which matters for a paid release or crowdfunding.
+   anything sold. The shipped build has none since Dec 2026 (silhouette
+   portraits, no music); new music needs to be owned or licensed.
 6. **Commercial path** (owner's question): too early to crowdfund. First build
    an audience (itch.io page, short clips, a Discord), real art and more
    content, then a Steam page with wishlists, then crowdfunding or a publisher.
