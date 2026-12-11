@@ -28,6 +28,9 @@ decisions, the reasons behind them, and the roadmap. Current rules are in
   rates, game length, play and payoff rates per card type). Use it before and
   after any rules or card-number change.
 - `npm run build`: production build
+- `npm run build:itch`: single-player build for itch.io (relative paths, no
+  Multiplayer button), zipped to `shadows-of-judgment-itch.zip`. See
+  "itch.io playtest build" in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 - `node scripts/make-sfx.mjs [name]`: rebuilds the sound effects in
   `public/assets/audio/sfx/` from their recipes (needs ffmpeg)
 
@@ -38,6 +41,13 @@ With the dev server running: `npm i --no-save playwright`, then
 headlessly, saves screenshots, and prints the result and any page errors. In a
 Claude Code cloud container, set `CHROMIUM_PATH=/opt/pw-browsers/chromium`.
 Dev builds expose `window.__game` and `window.__caseScene` for this.
+
+## Specs
+
+Bigger features get a spec in [docs/specs/](docs/specs/) before they are
+built. When the owner says "grill me" (or asks to plan a big feature), use the
+`grill-me` skill: interview them one question at a time, then write the spec.
+Build from the spec when one exists.
 
 ## Working style the owner prefers
 

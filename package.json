@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:itch": "vite build --mode itch --outDir dist-itch && cd dist-itch && rm -f ../shadows-of-judgment-itch.zip && zip -qr ../shadows-of-judgment-itch.zip .",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

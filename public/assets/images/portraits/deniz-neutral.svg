@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+  <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <circle cx="7" cy="7" r="2.6" fill="#111111"/>
+  </pattern>
+  <radialGradient id="fade" cx="50%" cy="45%" r="70%">
+    <stop offset="45%" stop-color="#fff" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#fff" stop-opacity="1"/>
+  </radialGradient>
+  <mask id="edges"><rect width="1024" height="1024" fill="url(#fade)"/></mask></defs>
+  <rect width="1024" height="1024" fill="#f4f2ec"/>
+  <rect width="1024" height="1024" fill="url(#dots)" mask="url(#edges)" opacity="0.75"/>
+  <g transform="rotate(-2 512 530)">
+    <path d="M 220 80 L 804 80 L 930 206 L 930 980 L 94 980 L 94 206 Z" fill="#fbfaf6" stroke="#111111" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M 220 80 L 804 80 L 930 206 L 930 980 L 94 980 L 94 206 Z" fill="none" stroke="#111111" stroke-width="5" transform="translate(512 530) scale(0.93) translate(-512 -530)" stroke-linejoin="round"/>
+    <circle cx="512" cy="150" r="36" fill="none" stroke="#111111" stroke-width="10"/>
+    <circle cx="512" cy="150" r="21" fill="#f4f2ec" stroke="#111111" stroke-width="3"/>
+    <text x="512" y="830" text-anchor="middle" font-family="UnifrakturMaguntia" font-size="760" fill="#111111">D</text>
+    <line x1="300" y1="890" x2="724" y2="890" stroke="#c1121f" stroke-width="16" stroke-linecap="round"/>
+  </g>
+  <!-- The string loops through the hole (its centre is at about 499, 150 once the tag is turned). -->
+  <path d="M 380 14 C 430 50 480 100 489 142 M 640 14 C 590 50 520 100 509 142" fill="none" stroke="#c1121f" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 489 142 Q 499 164 509 142" fill="none" stroke="#c1121f" stroke-width="14" stroke-linecap="round"/>
+  <rect x="10" y="10" width="1004" height="1004" fill="none" stroke="#111111" stroke-width="20"/></svg>

@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite';
 
-export default defineConfig({
-  // Base public path - use '/' for serving from domain root
-  base: '/',
-  
+export default defineConfig(({ mode }) => ({
+  // Base public path: '/' when the server serves the game from the domain root;
+  // relative for the itch.io build (`npm run build:itch`), which sits in a subfolder.
+  base: mode === 'itch' ? './' : '/',
+
   // Build options
   build: {
     outDir: 'dist',
@@ -32,4 +33,4 @@ export default defineConfig({
   preview: {
     port: 4173,
   },
-});
+}));

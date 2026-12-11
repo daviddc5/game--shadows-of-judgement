@@ -1,7 +1,12 @@
 // Background music for the battle screen, with a mute setting that is saved
-// on the device. The track is the owner's duel theme ("The Winning Hand"),
-// public/assets/audio/duel-theme.mp3.
+// on the device (the mute covers sound effects too).
+//
+// There is no music for now: the duel theme ("The Winning Hand") was AI-made,
+// so it was taken out for the itch.io playtest (it is kept in art/drafts/).
+// To bring music back, put a track you own in public/assets/audio/ and set
+// DUEL_THEME_FILE to its path, e.g. "assets/audio/duel-theme.mp3".
 export const DUEL_THEME = "duel-theme";
+export const DUEL_THEME_FILE = null;
 const STORAGE_KEY = "shadows-of-judgment.music-muted";
 const VOLUME = 0.5;
 

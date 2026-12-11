@@ -4,6 +4,8 @@ node_modules/
 # Build output
 dist/
 build/
+dist-itch/
+shadows-of-judgment-itch.zip
 
 # Environment files
 .env

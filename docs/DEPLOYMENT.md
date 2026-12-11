@@ -196,6 +196,35 @@ Keep the delegate running until the production CD execution completes. Afterward
 docker stop <delegate-container-id>
 ```
 
+## itch.io playtest build
+
+A single-player build for playtesting on itch.io, separate from the Cloud Run
+deploy. itch.io serves a game from a subfolder and has no game server, so this
+build uses relative paths and leaves out the Multiplayer button (campaign,
+single player against the AI, appearance and How to Play all work).
+
+```bash
+npm run build:itch   # builds dist-itch/ and zips it to shadows-of-judgment-itch.zip
+```
+
+To publish it (itch.io's dashboard, "Create new project"):
+
+1. **Kind of project:** HTML. Upload `shadows-of-judgment-itch.zip` and tick
+   "This file will be played in the browser".
+2. **Embed options:** a portrait viewport such as 450 × 800, "Mobile friendly"
+   on with portrait orientation, and a fullscreen button.
+3. **Pricing:** "No payments" or "Donations" for a playtest.
+4. **Page text:** say it is an early playtest with placeholder art, and ask for
+   feedback (comments, a short form or a Discord link).
+5. **AI disclosure:** none needed. The build has no AI-made content: the
+   portraits, card art and sound effects are made by code, and the AI-made
+   music was removed. If AI-made content is ever added back, declare it where
+   the project page asks.
+6. Start as **Draft** or **Restricted** to check it in the browser and on a
+   phone, then make it **Public**.
+
+To update it later, rebuild and replace the uploaded zip on the project page.
+
 ## Deleting the Service
 
 ```bash

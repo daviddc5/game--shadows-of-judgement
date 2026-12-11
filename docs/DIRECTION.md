@@ -130,10 +130,13 @@ for a card is one image plus `art: "<name>"` on the card: see
 
 ### Music
 
-The battle screen plays the owner's duel theme ("The Winning Hand") in a loop
-(`public/assets/audio/`, see its README), with a ♪ mute button that is saved on
-the device. Browsers only allow sound after a tap, so it starts on the first
-tap. Code-made music was tried (synthesised and sample-based, in
+**No music for now (Dec 2026).** The battle screen played the owner's duel
+theme ("The Winning Hand") in a loop, but it was AI-made (Gemini), so the
+owner took it out for the itch.io playtest to ship with no AI content; it is
+kept in `art/drafts/`. The music code stays: put a track the owner owns in
+`public/assets/audio/` and set `DUEL_THEME_FILE` in `src/audio.js`. The ♪
+button mutes all game sound and is saved on the device. Browsers only allow
+sound after a tap, so music starts on the first tap. Code-made music was tried (synthesised and sample-based, in
 `scratchpad` experiments) and dropped: it sounded goofy next to a real
 composition. Sound effects (select tick, card dealt onto felt, flip and
 reveal drum hit, wait charge, whoosh, impact, grind, break, cut-in sting,
@@ -158,9 +161,16 @@ character-select screen and on an Abilities page in the rules. Deniz has
 Giovanni has **Patience** (Waiting saves +1 more energy: calm and
 calculating). Both feed the energy read. Signature cards are the next step
 (see COLLECTION_AND_SHOP.md). Current
-roster: Deniz Kaya (Detective) and Giovanni Santoro (Vigilante). Draft
-AI-made portraits for two more characters (Mara Vale, Wren) are kept in
-`art/drafts/` but not used: the owner is holding off on adding more AI art.
+roster: Deniz Kaya (Detective) and Giovanni Santoro (Vigilante). Their
+portraits are **placeholder case-file tags drawn in code**
+(`scripts/make-portraits.mjs`, Dec 2026): each character's initial in
+blackletter on a tag in their side's colours (paper D for Deniz, ink G for
+Giovanni), tied on with red string, with no small print so the letter reads at
+phone size. The owner chose blackletter here over upright EB Garamond: the
+initial is decoration, since the name is always written beside it. Code-drawn silhouettes were tried first
+and looked off to the owner; no face is drawn until the owner's art exists. They replaced the AI-made
+portraits for the itch.io playtest. The AI-made portraits, and drafts for two
+more characters (Mara Vale, Wren), are kept in `art/drafts/`, not shipped.
 
 Card art: the owner tried AI-generated card art and didn't like it (it looked
 "AI-ish"). Cards keep their placeholders until the owner learns to draw or works
@@ -177,10 +187,12 @@ delivering justice, each reading the other), and the blackletter was already
 picked for its Death Note feel.
 
 - **No AI art in the shipped game.** AI is fine for ideas in words and for
-  brainstorming, not for images that are copied or traced. The current
-  portraits and music are AI-made (most likely with Gemini: the portraits
-  carry its sparkle watermark) and should be replaced before a paid release.
-  The portrait prompts are in `design-notes/CharacterDesignNotes.MD`.
+  brainstorming, not for images that are copied or traced. Since Dec 2026 the
+  build has **no AI-made content**: the portraits are code-drawn silhouettes,
+  the card art and sound effects are made by code, and the AI-made music was
+  removed (kept with the old AI portraits in `art/drafts/`, not shipped).
+  Keep it that way. The old portraits' prompts are in
+  `design-notes/CharacterDesignNotes.MD`.
 - **The owner is learning to draw** in this style (paper and ink first,
   digital later), alongside working on the game, with the game as the main
   focus. Art comes in as it's ready.
@@ -214,7 +226,53 @@ picked for its Death Note feel.
 - **Hidden-target districts (asymmetric deduction).** Vigilante hides a target,
   Detective gathers clues. Thematic, but two roles to learn. Possible later.
 
-## Where things stand (handoff, 23 Oct 2026)
+## Where things stand (handoff, 11 Dec 2026)
+
+**In `main`** (merged in PR #27): longer games (meter 0–200, verdict after
+turn 20), one passive ability per character (Hunch, Patience) and ally cards
+(Dr. Lin, Vera). The owner has played it a lot and is happy with it.
+
+**Still only on branch `claude/longer-games-direction-e9aoos`** (merging is the
+owner's call): the itch.io playtest build (`npm run build:itch`, single player
+only; steps in [DEPLOYMENT.md](DEPLOYMENT.md)), the grill-me skill and
+`docs/specs/`, the itch release spec
+([specs/itch-playtest-release.md](specs/itch-playtest-release.md)), the
+code-drawn tag portraits and the removal of the AI-made music. The owner's
+private playable page (a claude.ai artifact, "Shadows of Judgment") was
+updated with this build on 11 Dec 2026.
+
+**Current goal: earn money from the game eventually. The plan agreed so far:**
+
+1. **Now: a free playtest on itch.io.** The zip is built; the owner uploads it
+   (HTML project, portrait 450 × 800, mobile friendly, "early playtest,
+   placeholder art, feedback wanted"; no AI content, so no AI disclosure).
+   Page text and posts: [specs/itch-playtest-release.md](specs/itch-playtest-release.md).
+   Then post it on r/playmygame, the itch.io forum and card-game Discords.
+2. **Learn from 10–20 strangers:** do they understand the rules from the
+   tutorial, do the reads click, do they play a second match? Game work in
+   this phase follows their feedback (fix confusion, polish the first minutes)
+   rather than adding features.
+3. **Build a small audience alongside:** short clips of the best moments (a
+   Bait landing, a Counter cancelling a Power, an ally joining), a Discord.
+4. **Once testers come back for more:** build the single-player campaign out
+   (it is what a paying player buys; online-only card games struggle to keep
+   enough players), put up a Steam page early for wishlists, and aim for a
+   pay-once Steam release with a free demo. Replace the AI art before charging
+   (see "Art style").
+5. **Later:** the free-to-play collection and shop (COLLECTION_AND_SHOP.md),
+   mobile stores, crowdfunding once there is an audience and real art.
+
+**Working without supervision:** the owner may run Claude on a schedule in
+Auto mode. Each run should work on its own branch, check its work (tests,
+simulator, headless playtest with screenshots), push and open a pull request,
+and never merge or deploy. Leave taste calls (art, character voice, which
+cards fit) as options for the owner.
+
+**Suggested next steps:** help the owner publish on itch.io (page text, a post
+for testers); then act on tester feedback; then script the tutorial's first
+turns and build Case I, "The Harbour Fire" (below).
+
+## Earlier handoff (23 Oct 2026)
 
 Everything below is in `main`. The owner deploys by hand (`git pull`,
 `npm install`, `npm run deploy`) and works on a branch, merging only when they
@@ -287,11 +345,13 @@ changes (the online flow was last tested headlessly before the fanned hand).
    [COLLECTION_AND_SHOP.md](COLLECTION_AND_SHOP.md).
 5. **Art.** See "Art style" above: gothic manga, drawn by the owner as they
    learn, or commissioned. Card art is placeholder until then. Avoid AI art in
-   anything sold: the portraits and the music are AI-made, which matters for a
-   paid release or crowdfunding.
+   anything sold. The shipped build has none since Dec 2026 (silhouette
+   portraits, no music); new music needs to be owned or licensed.
 6. **Commercial path** (owner's question): too early to crowdfund. First build
    an audience (itch.io page, short clips, a Discord), real art and more
    content, then a Steam page with wishlists, then crowdfunding or a publisher.
+   The step-by-step plan, started Dec 2026 with the itch.io playtest, is in
+   "Where things stand" above.
 7. ~~Visual pass~~ Done: title, menu, lobbies and How to Play use the battle
    screen's case-file style; sound is in.
 8. ~~Port multiplayer~~ Done: the server runs the same rules engine, and the
