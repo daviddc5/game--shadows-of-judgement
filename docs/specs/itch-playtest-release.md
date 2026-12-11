@@ -183,12 +183,13 @@ usually asks for a platform tag and a feedback request).
 
 - Drawn by code, like the card art placeholders: ink-black silhouettes on the
   page colour, mostly black and white with the one touch of red.
-  - **Deniz Kaya (Detective):** in profile, messy hair, plain white shirt,
-    before a case board joined with red string.
-  - **Giovanni Santoro (Vigilante):** in profile, slicked-back hair, dark suit
-    and the red tie, before a rainy window over the city.
-  - (These keep the old portraits' recognisable traits rather than the coat
-    and hood first suggested.) Built in `scripts/make-portraits.mjs`, written
+  - Simple front-on head-and-shoulders shadows with no face drawn, on quiet
+    screentone (a first, more detailed profile version looked off to the
+    owner).
+  - **Deniz Kaya (Detective):** spiky, messy hair, a crew-neck shirt, one red
+    string from a case board behind him.
+  - **Giovanni Santoro (Vigilante):** smooth slicked-back hair, broad suit
+    shoulders, white shirt and the red tie. Built in `scripts/make-portraits.mjs`, written
     to `public/assets/images/portraits/`.
   - Moods: at least `neutral`; the battle screen already switches portraits by
     mood (`portraitKey` in `src/case/characters.js`, `winning` falls back to

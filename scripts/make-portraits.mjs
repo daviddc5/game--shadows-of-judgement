@@ -17,8 +17,6 @@ const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "asset
 
 const PAPER = "#f4f2ec";
 const INK = "#111111";
-const GREY = "#8c877c";
-const LIGHT = "#d9d4c8";
 const RED = "#c1121f";
 
 /** Screentone dots, denser toward the edges, as a background shade. */
@@ -36,92 +34,82 @@ const vignette = `
 
 const frame = `<rect x="10" y="10" width="1004" height="1004" fill="none" stroke="${INK}" stroke-width="20"/>`;
 
-// Deniz Kaya, the Detective: in profile facing right, messy hair, a plain
-// white shirt, in front of a case board joined with red string.
-function deniz() {
-  const pins = [
-    [170, 190], [330, 150], [800, 170], [900, 330], [760, 560], [200, 470], [880, 600],
-  ];
-  const notes = [
-    [110, 160, 130, 160], [280, 120, 120, 100], [740, 130, 140, 110], [850, 290, 120, 150],
-    [140, 430, 120, 150], [700, 520, 130, 110], [830, 560, 120, 120],
-  ];
-  const strings = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [4, 6], [2, 4]];
-  const body = `M 150 1024 L 190 830 C 215 765 300 735 420 705 L 470 645
-    C 440 565 420 470 440 400 C 460 300 560 262 630 300 C 660 320 668 360 664 392
-    L 676 420 L 712 478 L 676 494 L 684 520 L 670 533 L 680 552 L 664 572
-    C 664 600 640 612 610 614 L 560 620 L 568 690 C 640 718 760 742 830 800 L 880 1024 Z`;
-  const hair = `M 470 610 L 405 575 L 372 525 L 402 505 L 356 455 L 398 436 L 346 385 L 400 372
-    L 356 312 L 420 318 L 398 248 L 470 282 L 468 205 L 532 258 L 562 196 L 592 254 L 646 212
-    L 642 272 L 706 262 L 672 312 L 726 334 L 678 352 L 702 398 L 660 384 L 650 428 L 628 376
-    L 606 414 L 596 364 L 566 384 L 548 470 L 528 560 Z`;
-  const rim = "M 664 392 L 676 420 L 712 478 L 676 494 L 684 520 L 670 533 L 680 552 L 664 572 C 664 600 640 612 610 614";
-  return `
+// Both portraits share one plain head-and-shoulders shadow, front on, with no
+// face drawn: the hair and clothes say who it is. The background is quiet
+// screentone, darker toward the edges.
+const background = `
   <defs>${tone("dots", 14, 2.6)}${vignette}</defs>
   <rect width="1024" height="1024" fill="${PAPER}"/>
-  <rect x="70" y="90" width="884" height="640" fill="${LIGHT}" stroke="${INK}" stroke-width="8"/>
-  <rect x="70" y="90" width="884" height="640" fill="url(#dots)" opacity="0.35"/>
-  ${notes.map(([x, y, w, h], i) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${PAPER}" stroke="${INK}" stroke-width="4" transform="rotate(${(i % 3) * 3 - 3} ${x + w / 2} ${y + h / 2})"/>
-    <path d="M ${x + 18} ${y + 34} h ${w - 40} M ${x + 18} ${y + 56} h ${w - 56} M ${x + 18} ${y + 78} h ${w - 46}" stroke="${GREY}" stroke-width="5"/>`).join("")}
-  ${strings.map(([a, b]) => `<line x1="${pins[a][0]}" y1="${pins[a][1]}" x2="${pins[b][0]}" y2="${pins[b][1]}" stroke="${RED}" stroke-width="10"/>`).join("")}
-  ${pins.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="14" fill="${INK}"/>`).join("")}
-  <rect width="1024" height="1024" fill="url(#dots)" mask="url(#edges)" opacity="0.6"/>
-  <path d="${body}" fill="${INK}"/>
-  <path d="${hair}" fill="${INK}"/>
-  <path d="${rim}" fill="none" stroke="${PAPER}" stroke-width="6" stroke-linejoin="round" transform="translate(-9 0)"/>
-  <path d="M 612 430 Q 630 420 650 430 Q 630 440 612 430 Z" fill="${PAPER}"/>
-  <circle cx="634" cy="430" r="5" fill="${INK}"/>
-  <path d="M 430 712 C 480 745 560 748 620 716" fill="none" stroke="${PAPER}" stroke-width="7"/>
+  <rect width="1024" height="1024" fill="url(#dots)" mask="url(#edges)" opacity="0.75"/>`;
+
+/** Neck and shoulders; `square` makes them broader and flatter (a suit). */
+function shoulders(square) {
+  const s = square ? 40 : 0;
+  return `M ${90 - s} 1024 C ${100 - s} ${850 - s / 2} ${200} ${760 - s / 2} 400 ${735 - s / 3}
+    C 438 728 446 712 446 680 L 446 560 L 578 560 L 578 680 C 578 712 586 728 624 ${735 - s / 3}
+    C ${824} ${760 - s / 2} ${924 + s} ${850 - s / 2} ${934 + s} 1024 Z`;
+}
+
+const head = (rx, ry) => `
+  <ellipse cx="512" cy="470" rx="${rx}" ry="${ry}" fill="${INK}"/>
+  <ellipse cx="${512 - rx + 4}" cy="490" rx="24" ry="42" fill="${INK}"/>
+  <ellipse cx="${512 + rx - 4}" cy="490" rx="24" ry="42" fill="${INK}"/>`;
+
+/** Small deterministic random numbers, so the hair comes out the same every build. */
+function seeded(seed) {
+  let h = seed;
+  return () => ((h = (h * 1103515245 + 12345) % 2147483648) / 2147483648);
+}
+
+/** Messy hair: uneven pointed tufts around the head, hanging over the ears. */
+function messyHair() {
+  const rng = seeded(11);
+  const [cx, cy, rx, ry] = [512, 450, 160, 178];
+  const at = (deg, r) => [cx + rx * r * Math.cos((deg * Math.PI) / 180), cy + ry * r * Math.sin((deg * Math.PI) / 180)];
+  const [from, to, tufts] = [148, 392, 13];
+  const f = (n) => n.toFixed(1);
+  let [x, y] = at(from, 0.96);
+  let d = `M ${cx} ${cy + 60} L ${f(x)} ${f(y)}`;
+  for (let i = 0; i < tufts; i++) {
+    const a0 = from + (i * (to - from)) / tufts;
+    const a1 = from + ((i + 1) * (to - from)) / tufts;
+    // Tips lean away from the top, so the hair falls to each side.
+    const lean = (a0 + a1) / 2 < 270 ? -4 : 4;
+    const [tx, ty] = at((a0 + a1) / 2 + lean, 1.16 + rng() * 0.12);
+    const [c1x, c1y] = at(a0 + (a1 - a0) * 0.25, 1.08);
+    [x, y] = at(a1, 0.97 + rng() * 0.04);
+    const [c2x, c2y] = at(a0 + (a1 - a0) * 0.8, 1.04);
+    d += ` Q ${f(c1x)} ${f(c1y)} ${f(tx)} ${f(ty)} Q ${f(c2x)} ${f(c2y)} ${f(x)} ${f(y)}`;
+  }
+  return `<path d="${d} Z" fill="${INK}"/>`;
+}
+
+// Deniz Kaya, the Detective: messy hair and a plain crew-neck shirt, with one
+// red string from his case board behind him.
+function deniz() {
+  return `${background}
+  <path d="M 60 150 L 964 210" stroke="${RED}" stroke-width="10"/>
+  <circle cx="90" cy="152" r="16" fill="${INK}"/>
+  <circle cx="934" cy="208" r="16" fill="${INK}"/>
+  <path d="${shoulders(false)}" fill="${INK}"/>
+  ${head(140, 172)}
+  ${messyHair()}
+  <path d="M 432 722 C 476 762 548 762 592 722" fill="none" stroke="${PAPER}" stroke-width="8" stroke-linecap="round"/>
   ${frame}`;
 }
 
-// Giovanni Santoro, the Vigilante: in profile facing left, slicked-back hair,
-// a dark suit and the red tie, against a rainy window over the city.
+// Giovanni Santoro, the Vigilante: smooth slicked-back hair, a dark suit, a
+// white shirt and the red tie.
 function giovanni() {
-  let rain = "";
-  for (let i = 0; i < 70; i++) {
-    const x = 60 + ((i * 137) % 900);
-    const y = 60 + ((i * 271) % 560);
-    rain += `M ${x} ${y} l -10 34 `;
-  }
-  let skyline = "M 40 700 ";
-  const heights = [520, 470, 560, 430, 500, 380, 540, 450, 490, 410, 530, 470];
-  heights.forEach((h, i) => (skyline += `L ${40 + i * 80} ${h} L ${120 + i * 80} ${h} `));
-  skyline += "L 984 700 Z";
-  let windows = "";
-  heights.forEach((h, i) => {
-    for (let y = h + 24; y < 680; y += 36) {
-      if ((i * 7 + y) % 3 === 0) windows += `<rect x="${58 + i * 80}" y="${y}" width="14" height="16" fill="${PAPER}"/>`;
-      if ((i * 5 + y) % 4 === 1) windows += `<rect x="${88 + i * 80}" y="${y}" width="14" height="16" fill="${PAPER}"/>`;
-    }
-  });
-  const body = `M 120 1024 L 160 820 C 190 760 300 730 420 712 L 452 690 L 448 612
-    L 400 596 C 380 584 372 572 370 560 L 352 540 L 362 528 L 348 514 L 360 500 L 352 482
-    L 316 466 L 356 384 L 352 370 C 360 300 380 250 420 232 C 470 200 560 196 620 232
-    C 670 262 690 340 676 420 C 666 480 646 540 610 590 L 606 690 C 700 720 820 750 870 800 L 910 1024 Z`;
-  const shirt = "M 430 712 L 500 940 L 575 700 L 540 690 L 500 760 L 468 690 Z";
-  const tie = "M 486 744 L 514 744 L 522 780 L 530 940 L 500 980 L 470 940 L 478 780 Z";
-  const knot = "M 482 708 L 518 708 L 514 746 L 486 746 Z";
-  const rim = "M 352 370 L 356 384 L 316 466 L 352 482 L 360 500 L 348 514 L 362 528 L 352 540 L 370 560 C 372 572 380 584 400 596";
-  return `
-  <defs>${tone("dots", 14, 2.6)}${vignette}</defs>
-  <rect width="1024" height="1024" fill="${PAPER}"/>
-  <rect x="40" y="40" width="944" height="700" fill="${LIGHT}"/>
-  <rect x="40" y="40" width="944" height="700" fill="url(#dots)" opacity="0.3"/>
-  <path d="${skyline}" fill="${GREY}"/>
-  ${windows}
-  <path d="${rain}" stroke="${PAPER}" stroke-width="3" stroke-linecap="round"/>
-  <path d="M 40 40 H 984 V 740 H 40 Z M 512 40 V 740 M 40 390 H 984" fill="none" stroke="${INK}" stroke-width="16"/>
-  <rect width="1024" height="1024" fill="url(#dots)" mask="url(#edges)" opacity="0.6"/>
-  <path d="${body}" fill="${INK}"/>
-  <path d="M 380 262 C 450 222 540 220 610 250 M 372 296 C 450 262 550 258 640 300 M 380 330 C 460 300 560 300 660 350"
-    fill="none" stroke="#3a3833" stroke-width="7" stroke-linecap="round"/>
-  <path d="${rim}" fill="none" stroke="${PAPER}" stroke-width="6" stroke-linejoin="round" transform="translate(9 0)"/>
-  <path d="M 366 412 Q 384 404 404 412 Q 384 418 366 412 Z" fill="${PAPER}"/>
-  <path d="${shirt}" fill="${PAPER}"/>
-  <path d="${knot}" fill="${RED}"/>
-  <path d="${tie}" fill="${RED}"/>
-  <path d="M 430 712 L 392 790 L 470 880 M 575 700 L 614 786 L 530 880" fill="none" stroke="#3a3833" stroke-width="6" stroke-linejoin="round"/>
+  return `${background}
+  <path d="${shoulders(true)}" fill="${INK}"/>
+  ${head(132, 172)}
+  <ellipse cx="512" cy="432" rx="142" ry="150" fill="${INK}"/>
+  <path d="M 412 370 C 460 326 560 324 612 358" fill="none" stroke="#3a3833" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 444 712 L 512 920 L 580 712 L 552 700 L 512 760 L 472 700 Z" fill="${PAPER}"/>
+  <path d="M 494 712 L 530 712 L 523 748 L 501 748 Z" fill="${RED}"/>
+  <path d="M 501 748 L 523 748 L 534 920 L 512 952 L 490 920 Z" fill="${RED}"/>
+  <path d="M 444 712 L 404 800 L 486 890 M 580 712 L 620 800 L 538 890" fill="none" stroke="#3a3833" stroke-width="6" stroke-linejoin="round"/>
   ${frame}`;
 }
 

@@ -163,9 +163,10 @@ calculating). Both feed the energy read. Signature cards are the next step
 (see COLLECTION_AND_SHOP.md). Current
 roster: Deniz Kaya (Detective) and Giovanni Santoro (Vigilante). Their
 portraits are **placeholder ink silhouettes drawn in code**
-(`scripts/make-portraits.mjs`, Dec 2026): Deniz in profile with messy hair
-before a case board joined with red string, Giovanni with slicked-back hair, a
-dark suit and the red tie before a rainy window. They replaced the AI-made
+(`scripts/make-portraits.mjs`, Dec 2026): plain front-on head-and-shoulders
+shadows with no face drawn. Deniz has spiky, messy hair and one red string
+behind him; Giovanni has slicked-back hair, a suit and the red tie. A more
+detailed profile version looked off to the owner. They replaced the AI-made
 portraits for the itch.io playtest. The AI-made portraits, and drafts for two
 more characters (Mara Vale, Wren), are kept in `art/drafts/`, not shipped.
 
