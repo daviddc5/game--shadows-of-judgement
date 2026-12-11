@@ -214,7 +214,46 @@ picked for its Death Note feel.
 - **Hidden-target districts (asymmetric deduction).** Vigilante hides a target,
   Detective gathers clues. Thematic, but two roles to learn. Possible later.
 
-## Where things stand (handoff, 23 Oct 2026)
+## Where things stand (handoff, 11 Dec 2026)
+
+**Branch `claude/longer-games-direction-e9aoos`** (not merged into `main`, so
+not on the live Cloud Run game) holds: longer games (meter 0–200, verdict
+after turn 20), one passive ability per character (Hunch, Patience), ally
+cards (Dr. Lin, Vera), and the itch.io playtest build (`npm run build:itch`,
+single player only; steps in [DEPLOYMENT.md](DEPLOYMENT.md)). The owner has
+played it a lot and is happy with it. Merging into `main` is the owner's call.
+
+**Current goal: earn money from the game eventually. The plan agreed so far:**
+
+1. **Now: a free playtest on itch.io.** The zip is built; the owner uploads it
+   (HTML project, portrait 450 × 800, mobile friendly, "early playtest,
+   placeholder art, feedback wanted", AI disclosure for portraits and music).
+   Then post it on r/playmygame, the itch.io forum and card-game Discords.
+2. **Learn from 10–20 strangers:** do they understand the rules from the
+   tutorial, do the reads click, do they play a second match? Game work in
+   this phase follows their feedback (fix confusion, polish the first minutes)
+   rather than adding features.
+3. **Build a small audience alongside:** short clips of the best moments (a
+   Bait landing, a Counter cancelling a Power, an ally joining), a Discord.
+4. **Once testers come back for more:** build the single-player campaign out
+   (it is what a paying player buys; online-only card games struggle to keep
+   enough players), put up a Steam page early for wishlists, and aim for a
+   pay-once Steam release with a free demo. Replace the AI art before charging
+   (see "Art style").
+5. **Later:** the free-to-play collection and shop (COLLECTION_AND_SHOP.md),
+   mobile stores, crowdfunding once there is an audience and real art.
+
+**Working without supervision:** the owner may run Claude on a schedule in
+Auto mode. Each run should work on its own branch, check its work (tests,
+simulator, headless playtest with screenshots), push and open a pull request,
+and never merge or deploy. Leave taste calls (art, character voice, which
+cards fit) as options for the owner.
+
+**Suggested next steps:** help the owner publish on itch.io (page text, a post
+for testers); then act on tester feedback; then script the tutorial's first
+turns and build Case I, "The Harbour Fire" (below).
+
+## Earlier handoff (23 Oct 2026)
 
 Everything below is in `main`. The owner deploys by hand (`git pull`,
 `npm install`, `npm run deploy`) and works on a branch, merging only when they
@@ -292,6 +331,8 @@ changes (the online flow was last tested headlessly before the fanned hand).
 6. **Commercial path** (owner's question): too early to crowdfund. First build
    an audience (itch.io page, short clips, a Discord), real art and more
    content, then a Steam page with wishlists, then crowdfunding or a publisher.
+   The step-by-step plan, started Dec 2026 with the itch.io playtest, is in
+   "Where things stand" above.
 7. ~~Visual pass~~ Done: title, menu, lobbies and How to Play use the battle
    screen's case-file style; sound is in.
 8. ~~Port multiplayer~~ Done: the server runs the same rules engine, and the
