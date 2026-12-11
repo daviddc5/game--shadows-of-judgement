@@ -28,6 +28,9 @@ decisions, the reasons behind them, and the roadmap. Current rules are in
   rates, game length, play and payoff rates per card type). Use it before and
   after any rules or card-number change.
 - `npm run build`: production build
+- `npm run build:itch`: single-player build for itch.io (relative paths, no
+  Multiplayer button), zipped to `shadows-of-judgment-itch.zip`. See
+  "itch.io playtest build" in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 - `node scripts/make-sfx.mjs [name]`: rebuilds the sound effects in
   `public/assets/audio/sfx/` from their recipes (needs ffmpeg)
 

@@ -14,17 +14,22 @@ export default class MenuScene extends Phaser.Scene {
 
     displayText(this, theme, 375, 230, "Shadows of\nJudgment", 88);
 
+    // The itch.io build (`npm run build:itch`) has no game server, so it leaves out Multiplayer.
+    const online = import.meta.env.MODE !== "itch";
+    const items = [
+      ["Single player", () => {
+        this.registry.set("debugMode", false);
+        this.scene.start("SinglePlayerLobbyScene", { debugMode: false });
+      }],
+      online && ["Multiplayer", () => {
+        this.registry.set("debugMode", false);
+        this.scene.start("MultiplayerLobbyScene");
+      }],
+      ["Appearance", () => this.scene.start("AppearanceScene")],
+      ["How to play", () => this.scene.start("InstructionsScene")],
+    ].filter(Boolean);
     button(this, theme, 375, 520, 520, "Campaign", () => this.scene.start("CampaignScene"), { primary: true });
-    button(this, theme, 375, 630, 520, "Single player", () => {
-      this.registry.set("debugMode", false);
-      this.scene.start("SinglePlayerLobbyScene", { debugMode: false });
-    });
-    button(this, theme, 375, 740, 520, "Multiplayer", () => {
-      this.registry.set("debugMode", false);
-      this.scene.start("MultiplayerLobbyScene");
-    });
-    button(this, theme, 375, 850, 520, "Appearance", () => this.scene.start("AppearanceScene"));
-    button(this, theme, 375, 960, 520, "How to play", () => this.scene.start("InstructionsScene"));
+    items.forEach(([label, onClick], i) => button(this, theme, 375, 630 + i * 110, 520, label, onClick));
 
     // Redraw when a flag is flipped in Harness, so changes show without a reload.
     const stopListening = onFlagsChange(() => this.scene.restart());
