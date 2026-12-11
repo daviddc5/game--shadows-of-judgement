@@ -37,7 +37,8 @@ by whether they give players more to read, not more to calculate.
 | WAIT banks +1 extra energy | Makes saving up a real, visible choice. The owner especially likes this. |
 | COUNTER only cancels POWER | Turns COUNTER into a gamble instead of an always-good card. |
 | Removed card speed | It only mattered on the final turn. Both cards now land together. |
-| Rising stakes (+5 push per turn), turn-12 verdict | Tug-of-war stalls otherwise; median game is ~6 turns. |
+| Rising stakes (+5 push per turn), turn-20 verdict | Tug-of-war stalls otherwise. |
+| Longer games: meter doubled to 0–200 (start 100), verdict after turn 20 | Games were too short (median 7 turns, 1 in 10 over by turn 3): one uncountered Power covered the whole distance to a win. Doubling the distance keeps every card number and rule, gives twice as many reads per game (median 13, p10 8) and makes one Power a big swing rather than the game. Slowing the stakes or dropping them was tried in the simulator and barely helped or caused stalls (a quarter of games to the verdict). |
 | Clean card numbers: multiples of 5, one push per type and cost | Playtesters found numbers like 19 and 7 hard to add up; same-cost cards differing by 1–2 added nothing to read. |
 | Added BAIT (beats COUNTER) and AMBUSH (beats WAIT) | Closes the mind-game loop so every turn is a read, not just "push hardest". |
 | AI reads public info only (energy, recent plays) | It should be beatable by reading it, and never cheat. |
@@ -150,8 +151,13 @@ both sides.
 Each side can have several characters (`src/case/characters.js`); the player
 picks side and character on the character-select screen, the AI picks a random
 character for its side, and online opponents see the character you chose.
-Characters are cosmetic for now (portrait and name); the long-term plan is a
-passive ability and signature cards each (see COLLECTION_AND_SHOP.md). Current
+Each character has one **passive ability** (`passive` in `characters.js`,
+`PASSIVES` in `rules.js`), shown as an outlined tag beside their name, on the
+character-select screen and on an Abilities page in the rules. Deniz has
+**Hunch** (his Counters and Baits cost 1 less: the cheeky trickster) and
+Giovanni has **Patience** (Waiting saves +1 more energy: calm and
+calculating). Both feed the energy read. Signature cards are the next step
+(see COLLECTION_AND_SHOP.md). Current
 roster: Deniz Kaya (Detective) and Giovanni Santoro (Vigilante). Draft
 AI-made portraits for two more characters (Mara Vale, Wren) are kept in
 `art/drafts/` but not used: the owner is holding off on adding more AI art.
@@ -160,10 +166,51 @@ Card art: the owner tried AI-generated card art and didn't like it (it looked
 "AI-ish"). Cards keep their placeholders until the owner learns to draw or works
 with an artist.
 
+### Art style (chosen, Oct 2026)
+
+A **gothic manga thriller with noir touches**: drawn like Death Note
+(Takeshi Obata) and Yu-Gi-Oh (Kazuki Takahashi), set in a noir night city
+(rain, trench coats, hard shadows). Black and white ink with screentone and the
+one touch of red, which matches the look already chosen. The game's premise
+is close to Death Note's (a detective against a vigilante who believes he is
+delivering justice, each reading the other), and the blackletter was already
+picked for its Death Note feel.
+
+- **No AI art in the shipped game.** AI is fine for ideas in words and for
+  brainstorming, not for images that are copied or traced. The current
+  portraits and music are AI-made (most likely with Gemini: the portraits
+  carry its sparkle watermark) and should be replaced before a paid release.
+  The portrait prompts are in `design-notes/CharacterDesignNotes.MD`.
+- **The owner is learning to draw** in this style (paper and ink first,
+  digital later), alongside working on the game, with the game as the main
+  focus. Art comes in as it's ready.
+- **What to draw first:** Deniz and Giovanni as manga characters with 3–4
+  expressions each (calm, smug, sweating, shocked), since the portraits
+  already change with mood and are the most visible art; then the Power
+  cards.
+- **Where it shows up:** the big-moment cut-ins (Power, Countered!, a sprung
+  trap) can become manga panels (close-up eyes, a shocked face), and the
+  inner thoughts already work like Light's and L's monologues.
+
 ## Ideas considered and parked
 
 - **Pokémon-style teams of characters.** Wanted long term, not now: lots of art
   and balancing before the core is proven.
+- **Top-down overworld, Pokémon style** (walk around a city; events start a
+  duel). Parked: the battle comes first, it only helps single player, and it
+  needs a lot of art (tiles, walking sprites, buildings). The cheaper step is
+  a **city map of locations** for the campaign (tap the harbour, a scene
+  plays, some locations start a duel, card rewards between cases), like Slay
+  the Spire's map. It uses the same story-triggers-a-duel structure, so a
+  walkable overworld could replace the tapping later.
+- **WebGPU effects.** Phaser 3 has no WebGPU, so it would be a separate
+  canvas layered over the game, loaded only when the browser supports it, an
+  Effects setting (Standard / Rich), driven by the turn events the scene
+  already plays back. Only compute-heavy effects justify it: ink spreading in
+  water behind the meter (the best fit: it shows momentum), cards that
+  crumple, tear or burn on a showdown, and the losing side dissolving into
+  ash on the verdict. Avoid rain, fog and glow, which the owner moved away
+  from. First experiment if picked up: the ink behind the meter.
 - **Hidden-target districts (asymmetric deduction).** Vigilante hides a target,
   Detective gathers clues. Thematic, but two roles to learn. Possible later.
 
@@ -184,12 +231,15 @@ owner).
 
 **Decisions waiting on the owner:**
 
-- **Longer games.** Matches feel short (simulator: median 7 turns, 1 in 10
-  over by turn 3). Proposed: Case meter 0 to 150 starting at 75, 15 turns
-  (`caseStart=75 caseMax=150 maxTurns=15`): median 10 turns, shortest 10% go
-  5 turns, 12% decided by the verdict, wins still 50/50, card numbers
-  unchanged. The meter, its labels and How to Play currently assume 100, so
-  they must read `RULES` instead. Not built yet.
+- **Longer games.** Built on branch `claude/longer-games-direction-e9aoos`,
+  not merged: Case meter 0 to 200 starting at 100, verdict after turn 20.
+  Simulator: median 13 turns (was 7), shortest 10% go 8 (was 3), 9% decided
+  by the verdict, wins still 50/50, card numbers unchanged. The meter, its
+  labels, portrait moods and How to Play now read `RULES`. Needs a human
+  playtest before merging. If 13 turns feels long, the middle option is
+  `caseMax=160 caseStart=80 maxTurns=18` (median 11). Late turns push hard
+  (a Quick pushes 90 by turn 18), so watch whether the stakes drown out the
+  differences between cards.
 - **Status effect sounds.** Options are on a tap-to-hear page (press cameras,
   printing press or telephone for Heat on Deniz; siren, police radio or
   two-tone siren for Heat on Giovanni; heartbeat, fast clock or dread for
@@ -209,8 +259,8 @@ owner).
    Counter really cancels your Power and a Bait really lands). See
    [CAMPAIGN.md](CAMPAIGN.md).
 3. The next campaign case, "The Harbour Fire" (start behind on the meter).
-4. One passive ability per character (Deniz, Giovanni), the first step toward
-   more characters, signature cards and later the shop.
+4. ~~One passive ability per character~~ Built on the longer-games branch
+   (Hunch and Patience, see Characters above); needs a human playtest.
 
 **Not yet tested:** a multiplayer match on the live server after the latest
 changes (the online flow was last tested headlessly before the fanned hand).
@@ -218,8 +268,9 @@ changes (the online flow was last tested headlessly before the fanned hand).
 ## Roadmap
 
 1. **Now: give the game characters.** In order: characters think (inner
-   thoughts, done), cards with status effects (done), then one passive ability
-   per character and ally (character) cards. See
+   thoughts, done), cards with status effects (done), one passive ability
+   per character and the first ally cards (both built on a branch, see
+   CHARACTERS_PLAN.md). See
    [CHARACTERS_PLAN.md](CHARACTERS_PLAN.md).
 2. **Campaign.** Started: a Campaign screen with a guided tutorial as Case 0,
    three placeholder cases. See [CAMPAIGN.md](CAMPAIGN.md).
@@ -234,10 +285,10 @@ changes (the online flow was last tested headlessly before the fanned hand).
    a day, points can be bought for cosmetics or faster collecting, never
    power. Needs accounts and a database. See
    [COLLECTION_AND_SHOP.md](COLLECTION_AND_SHOP.md).
-5. **Art.** Card art is placeholder; the owner may draw it (pixel art or noir
-   silhouettes suit the look) or commission it. Avoid AI art in anything sold:
-   the portraits and the music are AI-made, which matters for a paid release or
-   crowdfunding.
+5. **Art.** See "Art style" above: gothic manga, drawn by the owner as they
+   learn, or commissioned. Card art is placeholder until then. Avoid AI art in
+   anything sold: the portraits and the music are AI-made, which matters for a
+   paid release or crowdfunding.
 6. **Commercial path** (owner's question): too early to crowdfund. First build
    an audience (itch.io page, short clips, a Discord), real art and more
    content, then a Steam page with wishlists, then crowdfunding or a publisher.

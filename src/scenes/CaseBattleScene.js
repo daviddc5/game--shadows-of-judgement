@@ -1,17 +1,21 @@
 import Phaser from "phaser";
 import { SIDES } from "../case/cards.js";
 import {
+  ALLIES,
   EFFECTS,
+  PASSIVES,
+  allyOf,
   canAfford,
+  cardPushFor,
   createMatch,
   mustPlay,
   otherSide,
-  pushFor,
   resolveTurn,
   startTurn,
+  waitBonusFor,
 } from "../case/rules.js";
 import { chooseAiPlay } from "../case/ai.js";
-import { getCharacter, portraitKey, randomCharacter } from "../case/characters.js";
+import { getCharacter, passivesFor, portraitKey, randomCharacter } from "../case/characters.js";
 import { pickLine } from "../case/dialogue.js";
 import { getCase } from "../case/campaign.js";
 import { isMuted, playDuelMusic, playSfx, setMuted, stopMusic } from "../audio.js";
@@ -113,6 +117,8 @@ function applyView(state, view) {
     hand: new Array(view.opponent.handCount).fill(null),
     history: view.opponent.history,
     status: view.opponent.status,
+    passive: view.opponent.passive,
+    ally: view.opponent.ally,
   };
 }
 
@@ -141,7 +147,6 @@ export default class CaseBattleScene extends Phaser.Scene {
     } else {
       const playerCharacter = this.registry.get("playerCharacter");
       this.playerSide = playerCharacter === "Vigilante" ? "vigilante" : "detective";
-      this.state = createMatch();
     }
     this.opponentSide = otherSide(this.playerSide);
     // Who each side is played as. getCharacter falls back to the side's default,
@@ -150,6 +155,13 @@ export default class CaseBattleScene extends Phaser.Scene {
     this.opponentCharacter = this.online
       ? getCharacter(this.opponentSide, this.online.opponent?.characterId)
       : randomCharacter(this.opponentSide);
+    if (!this.online) {
+      const passives = passivesFor({
+        [this.playerSide]: this.playerCharacter.id,
+        [this.opponentSide]: this.opponentCharacter.id,
+      });
+      this.state = createMatch({ passives });
+    }
     this.theme = getTheme();
     this.selectedIndex = null;
     this.busy = false;
@@ -380,9 +392,21 @@ export default class CaseBattleScene extends Phaser.Scene {
     this.drawMeter(this.meterValue);
   }
 
+  /** Screen x of a meter value. */
+  meterX(value) {
+    const { caseMin, caseMax } = this.state.rules;
+    return METER.x + (METER.w * (value - caseMin)) / (caseMax - caseMin);
+  }
+
+  /** How far the meter leans toward `side`'s goal, from -1 (lost) to 1 (won). */
+  leanFor(side, value) {
+    const { caseMin, caseMax, caseStart } = this.state.rules;
+    return ((value - caseStart) * SIDES[side].direction) / ((caseMax - caseMin) / 2);
+  }
+
   drawMeter(value) {
     const { x, y, w, h } = METER;
-    const split = x + (w * value) / 100;
+    const split = this.meterX(value);
     const mid = x + w / 2;
     this.meterGfx.clear();
     // Fill from the centre toward whoever is ahead.
@@ -1200,7 +1224,7 @@ export default class CaseBattleScene extends Phaser.Scene {
     const strength = { player: 0, opponent: 0 };
     for (const e of events) {
       if (!["push", "counter", "sprung"].includes(e.type)) continue;
-      const amount = pushFor(this.state, e.card, e.type === "sprung" ? e.card.bigPush : e.card.push);
+      const amount = cardPushFor(this.state, e.side, e.card, e.type === "sprung");
       strength[e.side === this.playerSide ? "player" : "opponent"] += amount;
     }
     return strength;
@@ -1308,7 +1332,7 @@ export default class CaseBattleScene extends Phaser.Scene {
     const red = this.theme.red;
 
     if (event.type === "wait") {
-      this.floatText(x, y + 70, `+${this.state.rules.waitBonus} ⬢ saved`, hex(z.soft), 28, FONT_BODY);
+      this.floatText(x, y + 70, `+${waitBonusFor(this.state, event.side)} ⬢ saved`, hex(z.soft), 28, FONT_BODY);
       playSfx(this, "charge");
       return;
     }
@@ -1322,7 +1346,7 @@ export default class CaseBattleScene extends Phaser.Scene {
       this.hintText.setText(
         target?.type === "BAIT"
           ? "Baited! That looked like a Power play."
-          : "A Counter only stops Power cards.",
+          : "A Counter only stops Power cards and Allies.",
       );
       await wait(this, 700);
       return;
@@ -1376,11 +1400,37 @@ export default class CaseBattleScene extends Phaser.Scene {
     }
 
     if (event.type === "heat") {
-      const meterX = METER.x + (METER.w * event.to) / 100;
+      const meterX = this.meterX(event.to);
       this.floatText(meterX, METER.y + 60, "Heat", hex(red), 46);
       await this.tweenMeter(event.to);
       this.updatePortraits();
       await wait(this, 300);
+      return;
+    }
+
+    if (event.type === "allyDrift") {
+      this.floatText(this.meterX(event.to), METER.y + 60, ALLIES[event.ally].name, hex(z.ink), 40);
+      await this.tweenMeter(event.to);
+      this.updatePortraits();
+      await wait(this, 300);
+      return;
+    }
+
+    if (event.type === "ally") {
+      const at = who === "player" ? { x: 80, y: 880 } : { x: 100, y: 190 };
+      this.tweens.add({ targets: face, y: y - 16, duration: 160, yoyo: true, ease: "Quad.easeOut" });
+      this.floatText(at.x + 140, at.y, `${ALLIES[event.ally].name} joins!`, hex(this.z(at.y).ink), 48);
+      playSfx(this, "charge");
+      this.think(who, "ALLY");
+      this.updateStatusTags();
+      await wait(this, 800);
+      return;
+    }
+
+    if (event.type === "allyLeaves") {
+      const at = who === "player" ? { x: 80, y: 880 } : { x: 100, y: 190 };
+      this.floatText(at.x + 140, at.y, `${ALLIES[event.ally].name} leaves`, hex(this.z(at.y).soft), 36, FONT_BODY);
+      await wait(this, 500);
       return;
     }
 
@@ -1403,7 +1453,7 @@ export default class CaseBattleScene extends Phaser.Scene {
       const winnerWho = event.winner === this.playerSide ? "player" : "opponent";
       if (event.winner !== "draw") {
         this.cameras.main.shake(400, 0.015);
-        this.burst(METER.x + (METER.w * this.state.caseValue) / 100, METER.y, "cb-spark", red, 40, 900);
+        this.burst(this.meterX(this.state.caseValue), METER.y, "cb-spark", red, 40, 900);
       }
       if (winnerWho === "player") this.cameras.main.flash(300, ...rgb(this.theme.paper));
     }
@@ -1502,9 +1552,9 @@ export default class CaseBattleScene extends Phaser.Scene {
     const moved = this.state.caseValue - caseBefore;
     for (const side of [this.playerSide, this.opponentSide]) {
       const dir = SIDES[side].direction;
-      const lead = (this.state.caseValue - 50) * dir;
-      if (lead >= 25 && moved * dir > 0 && Math.random() < 0.6) return this.think(whoOf(side), "winning");
-      if (lead <= -25 && moved * dir < 0 && Math.random() < 0.6) return this.think(whoOf(side), "losing");
+      const lead = this.leanFor(side, this.state.caseValue);
+      if (lead >= 0.5 && moved * dir > 0 && Math.random() < 0.6) return this.think(whoOf(side), "winning");
+      if (lead <= -0.5 && moved * dir < 0 && Math.random() < 0.6) return this.think(whoOf(side), "losing");
     }
     const pushes = events.filter((e) => e.type === "push" && (e.card.type === "QUICK" || e.card.type === "NORMAL"));
     if (pushes.length && Math.random() < 0.35) {
@@ -1574,7 +1624,7 @@ export default class CaseBattleScene extends Phaser.Scene {
   }
 
   sparkTrail(x, y) {
-    const target = METER.x + (METER.w * this.meterValue) / 100;
+    const target = this.meterX(this.meterValue);
     for (let i = 0; i < 6; i++) {
       const s = this.add.image(x, y, "cb-spark").setTint(this.z(y).ink).setScale(0.9).setDepth(45);
       this.tweens.add({
@@ -1661,11 +1711,15 @@ export default class CaseBattleScene extends Phaser.Scene {
   updateWaitButton() {
     const { rules } = this.state;
     const cornered = mustPlay(this.state, this.playerSide);
-    this.waitButton.setLabel(cornered ? "Cornered" : `Wait  +${rules.energyPerTurn + rules.waitBonus} ⬢`);
+    this.waitButton.setLabel(cornered ? "Cornered" : `Wait  +${rules.energyPerTurn + waitBonusFor(this.state, this.playerSide)} ⬢`);
     this.waitButton.setEnabled(!cornered);
   }
 
-  /** Red tags beside each side's energy for the status effects on them. */
+  /**
+   * Tags beside each side's energy: their ability first (outlined, always
+   * there), their ally if one is helping (filled, with turns left), then a
+   * red one for each status effect on them.
+   */
   updateStatusTags() {
     for (const [who, side, x, y] of [
       ["player", this.playerSide, 470, 906],
@@ -1679,6 +1733,31 @@ export default class CaseBattleScene extends Phaser.Scene {
       // Below a raised hand card (depth 20), so the card you're looking at is never drawn over.
       const c = this.add.container(x, y).setDepth(15);
       let cx = 0;
+      const ability = PASSIVES[this.state.sides[side].passive];
+      if (ability) {
+        const ink = this.z(y).ink;
+        const t = this.add
+          .text(cx + 12, 0, ability.name, { fontFamily: FONT_BODY, fontSize: "22px", fontStyle: "600", color: hex(ink) })
+          .setOrigin(0, 0.5);
+        const pill = this.add.graphics().lineStyle(2, ink, 1).strokeRoundedRect(cx, -17, t.width + 24, 34, 17);
+        c.add([pill, t]);
+        cx += t.width + 32;
+      }
+      const ally = allyOf(this.state, side);
+      if (ally) {
+        const z = this.z(y);
+        const t = this.add
+          .text(cx + 12, 0, `${ally.name} ${this.state.sides[side].ally.turns}`, {
+            fontFamily: FONT_BODY,
+            fontSize: "22px",
+            fontStyle: "600",
+            color: hex(z.paper),
+          })
+          .setOrigin(0, 0.5);
+        const pill = this.add.graphics().fillStyle(z.ink, 1).fillRoundedRect(cx, -17, t.width + 24, 34, 17);
+        c.add([pill, t]);
+        cx += t.width + 32;
+      }
       for (const label of tags) {
         const t = this.add
           .text(cx + 12, 0, label, { fontFamily: FONT_BODY, fontSize: "22px", fontStyle: "600", color: "#f4f2ec" })
@@ -1687,11 +1766,11 @@ export default class CaseBattleScene extends Phaser.Scene {
         c.add([pill, t]);
         cx += t.width + 32;
       }
-      if (tags.length) {
-        // Tapping a tag explains it.
+      if (cx > 0) {
+        // Tapping a tag explains it: on the Status effects page, or Abilities and Allies if there are no effects.
         c.setInteractive(new Phaser.Geom.Rectangle(0, -20, cx, 40), Phaser.Geom.Rectangle.Contains);
         c.input.cursor = "pointer";
-        c.on("pointerdown", () => this.showRules(1));
+        c.on("pointerdown", () => this.showRules(tags.length ? 2 : 1));
       }
       this.statusTags = { ...this.statusTags, [who]: c };
     }
@@ -1735,11 +1814,11 @@ export default class CaseBattleScene extends Phaser.Scene {
   }
 
   updatePortraits() {
-    const lean = (this.meterValue - 50) * SIDES[this.playerSide].direction;
+    const lean = this.leanFor(this.playerSide, this.meterValue);
     const mood = (forPlayer) => {
       const l = forPlayer ? lean : -lean;
-      if (l >= 15) return "winning";
-      if (l <= -15) return "losing";
+      if (l >= 0.3) return "winning";
+      if (l <= -0.3) return "losing";
       return "neutral";
     };
     for (const [portrait, forPlayer] of [[this.playerPortrait, true], [this.opponentPortrait, false]]) {
@@ -1781,13 +1860,16 @@ export default class CaseBattleScene extends Phaser.Scene {
     const shade = this.overlay(100).setFillStyle(this.theme.paper, 0.97);
     shade.on("pointerdown", () => this.hideRules());
     panel.add(shade);
-    const pages = [() => this.rulesPage(panel, ink), () => this.statusPage(panel, ink, soft)];
+    const pages = [
+      () => this.rulesPage(panel, ink),
+      () => this.abilitiesPage(panel, ink),
+      () => this.statusPage(panel, ink, soft),
+    ];
     pages[page]();
 
-    const other = page === 0 ? 1 : 0;
-    const nav = button(this, this.theme, W / 2, 1110, 440, page === 0 ? "Status effects ▶" : "◀ How it works", () =>
-      this.showRules(other),
-    );
+    const next = (page + 1) % pages.length;
+    const label = ["◀ How it works", "Abilities & Allies ▶", "Status effects ▶"][next];
+    const nav = button(this, this.theme, W / 2, 1110, 440, label, () => this.showRules(next));
     const close = this.add
       .text(W / 2, 1210, "Tap anywhere else to close", { fontFamily: FONT_BODY, fontSize: "26px", color: soft })
       .setOrigin(0.5);
@@ -1804,17 +1886,18 @@ export default class CaseBattleScene extends Phaser.Scene {
       70,
       240,
       [
-        "One shared meter. The Detective wins at 100,",
-        "the Vigilante wins at 0.",
+        `One shared meter. The Detective wins at ${r.caseMax},`,
+        `the Vigilante wins at ${r.caseMin}.`,
         "",
         "Both players pick a card at the same time.",
         "Both cards land together and their pushes add up.",
         "",
         "Every special card beats one thing:",
         "   Power: a big push, unless countered",
-        "   Counter: stops Power, otherwise fizzles",
+        "   Counter: stops Power or an Ally, otherwise fizzles",
         "   Bait: a big push if they Counter",
         "   Ambush: a big push if they Wait",
+        `   Ally: joins you for ${ALLIES.lin.turns} turns and helps`,
         "",
         `You gain +${r.energyPerTurn} ⬢ a turn (max ${r.maxEnergy}). Waiting`,
         `gives an extra +${r.waitBonus} ⬢. Watch their energy:`,
@@ -1825,7 +1908,83 @@ export default class CaseBattleScene extends Phaser.Scene {
       ].join("\n"),
       { fontFamily: FONT_BODY, fontSize: "26px", color: ink, lineSpacing: 8 },
     );
+    fit(text, 620, 1050 - text.y, 20); // stay above the page button with larger text
     panel.add([title, text]);
+  }
+
+  /** Each side's character ability, in the same outlined tag as beside their name. */
+  abilitiesPage(panel, ink) {
+    const title = this.add
+      .text(W / 2, 150, "Abilities & Allies", { fontFamily: FONT_DISPLAY, fontSize: "60px", color: ink })
+      .setOrigin(0.5);
+    const intro = this.add.text(
+      70,
+      225,
+      "Every character has one ability, always on and shown in the outlined tag beside their name.",
+      { fontFamily: FONT_BODY, fontSize: "26px", color: ink, lineSpacing: 6, wordWrap: { width: 610 } },
+    );
+    // Everything below the title; shrunk to fit above the page button with larger text.
+    const content = this.add.container(0, 0);
+    content.add(intro);
+    panel.add([title, content]);
+    let y = intro.y + intro.height + 36;
+    for (const [side, character] of [
+      [this.playerSide, this.playerCharacter],
+      [this.opponentSide, this.opponentCharacter],
+    ]) {
+      const ability = PASSIVES[this.state.sides[side].passive];
+      if (!ability) continue;
+      const who = side === this.playerSide ? `${character.name} (you)` : character.name;
+      const name = this.add.text(70, y, who, { fontFamily: FONT_BODY, fontSize: "26px", fontStyle: "600", color: ink });
+      const tag = this.add
+        .text(82, name.y + name.height + 26, ability.name, { fontFamily: FONT_BODY, fontSize: "24px", fontStyle: "600", color: ink })
+        .setOrigin(0, 0.5);
+      const pill = this.add
+        .graphics()
+        .lineStyle(2, this.theme.ink, 1)
+        .strokeRoundedRect(70, tag.y - 18, tag.width + 24, 36, 18);
+      const body = this.add.text(70, tag.y + 30, `${ability.text}.`, {
+        fontFamily: FONT_BODY,
+        fontSize: "26px",
+        color: ink,
+        lineSpacing: 6,
+        wordWrap: { width: 610 },
+      });
+      content.add([name, pill, tag, body]);
+      y = body.y + body.height + 36;
+    }
+
+    // Allies: each side's ally card, and whether they're helping right now.
+    const heading = this.add.text(70, y, "Allies", { fontFamily: FONT_DISPLAY, fontSize: "44px", color: ink });
+    const allyIntro = this.add.text(
+      70,
+      heading.y + heading.height + 8,
+      "An Ally pushes nothing: they join you next turn and help while they stay. A Counter cancels them as they arrive.",
+      { fontFamily: FONT_BODY, fontSize: "26px", color: ink, lineSpacing: 6, wordWrap: { width: 610 } },
+    );
+    content.add([heading, allyIntro]);
+    y = allyIntro.y + allyIntro.height + 24;
+    for (const side of [this.playerSide, this.opponentSide]) {
+      const card = SIDES[side].cards.find((k) => k.type === "ALLY");
+      if (!card) continue;
+      const ally = ALLIES[card.ally];
+      const left = this.state.sides[side].ally?.id === card.ally ? this.state.sides[side].ally.turns : 0;
+      const whose = side === this.playerSide ? "yours" : "theirs";
+      const line = this.add.text(
+        70,
+        y,
+        `${ally.name} (${whose}): ${ally.text} for ${ally.turns} turns.${left ? ` Helping now: ${left} turn${left > 1 ? "s" : ""} left.` : ""}`,
+        { fontFamily: FONT_BODY, fontSize: "26px", color: ink, lineSpacing: 6, wordWrap: { width: 610 } },
+      );
+      content.add(line);
+      y = line.y + line.height + 16;
+    }
+    const top = intro.y;
+    const bottom = 1050;
+    if (y > bottom) {
+      const scale = (bottom - top) / (y - top);
+      content.setScale(scale).setPosition((W / 2) * (1 - scale), top * (1 - scale));
+    }
   }
 
   /** Each status effect with its red stamp, and who has it right now. */
@@ -1902,8 +2061,8 @@ export default class CaseBattleScene extends Phaser.Scene {
     const z = this.z(820);
     const actions = [
       ["+5 energy", () => (this.state.sides[this.playerSide].energy = Math.min(10, this.state.sides[this.playerSide].energy + 5))],
-      ["◀ 20", () => (this.state.caseValue = Math.max(1, this.state.caseValue - 20))],
-      ["20 ▶", () => (this.state.caseValue = Math.min(99, this.state.caseValue + 20))],
+      ["◀ 40", () => (this.state.caseValue = Math.max(this.state.rules.caseMin + 1, this.state.caseValue - 40))],
+      ["40 ▶", () => (this.state.caseValue = Math.min(this.state.rules.caseMax - 1, this.state.caseValue + 40))],
     ];
     actions.forEach(([label, act], i) => {
       const t = this.add
