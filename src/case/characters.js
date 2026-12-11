@@ -8,7 +8,7 @@
 // Portraits are square, 1024×1024. The current characters use only their
 // neutral portrait (the owner dropped the happy and upset ones).
 //
-// The current portraits are placeholder ink silhouettes drawn in code by
+// The current portraits are placeholder case-file tags drawn in code by
 // scripts/make-portraits.mjs (no AI art); the owner's drawings replace them.
 // The earlier AI-made portraits, and drafts for Mara Vale (detective) and Wren
 // (vigilante), are kept in art/drafts/ and are not used or shipped.

@@ -10,16 +10,18 @@
   <mask id="edges"><rect width="1024" height="1024" fill="url(#fade)"/></mask></defs>
   <rect width="1024" height="1024" fill="#f4f2ec"/>
   <rect width="1024" height="1024" fill="url(#dots)" mask="url(#edges)" opacity="0.75"/>
-  <path d="M 60 150 L 964 210" stroke="#c1121f" stroke-width="10"/>
-  <circle cx="90" cy="152" r="16" fill="#111111"/>
-  <circle cx="934" cy="208" r="16" fill="#111111"/>
-  <path d="M 90 1024 C 100 850 200 760 400 735
-    C 438 728 446 712 446 680 L 446 560 L 578 560 L 578 680 C 578 712 586 728 624 735
-    C 824 760 924 850 934 1024 Z" fill="#111111"/>
-  
-  <ellipse cx="512" cy="470" rx="140" ry="172" fill="#111111"/>
-  <ellipse cx="376" cy="490" rx="24" ry="42" fill="#111111"/>
-  <ellipse cx="648" cy="490" rx="24" ry="42" fill="#111111"/>
-  <path d="M 512 510 L 381.7 540.6 Q 358.5 538.2 334.9 548.7 Q 352.9 504.1 358.5 490.1 Q 341.1 478.5 312.3 480.6 Q 345.7 444.2 355.5 433.1 Q 341.9 415.9 322.4 409.3 Q 356.2 385.0 366.6 376.9 Q 360.9 356.8 337.3 339.2 Q 383.3 332.7 395.3 328.7 Q 395.9 307.7 387.9 294.2 Q 424.0 292.9 436.9 293.9 Q 443.2 273.7 434.1 243.6 Q 474.2 269.7 486.3 277.2 Q 497.9 258.4 526.0 226.7 Q 528.3 265.8 537.4 279.0 Q 554.0 263.5 589.4 244.9 Q 580.7 281.4 587.2 293.8 Q 605.7 288.5 635.3 295.2 Q 625.8 315.0 629.8 327.5 Q 647.5 330.6 680.6 343.1 Q 658.8 362.9 658.7 376.3 Q 674.8 385.5 709.0 407.7 Q 676.2 420.1 670.1 432.9 Q 684.8 447.2 701.3 479.0 Q 676.1 480.5 666.7 490.5 Q 676.4 509.2 688.6 548.5 Q 658.6 537.6 646.6 543.5 Z" fill="#111111"/>
-  <path d="M 432 722 C 476 762 548 762 592 722" fill="none" stroke="#f4f2ec" stroke-width="8" stroke-linecap="round"/>
+  <g transform="rotate(-4 512 525)">
+    <path d="M 262 150 L 762 150 L 842 250 L 842 900 L 182 900 L 182 250 Z" fill="#fbfaf6" stroke="#111111" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M 262 150 L 762 150 L 842 250 L 842 900 L 182 900 L 182 250 Z" fill="none" stroke="#111111" stroke-width="3" transform="translate(512 525) scale(0.94) translate(-512 -525)" stroke-linejoin="round"/>
+    <circle cx="512" cy="222" r="34" fill="none" stroke="#111111" stroke-width="8"/>
+    <circle cx="512" cy="222" r="20" fill="#f4f2ec" stroke="#111111" stroke-width="3"/>
+    <text x="512" y="320" text-anchor="middle" font-family="EB Garamond" font-weight="600" font-size="44" letter-spacing="10" fill="#111111">DETECTIVE</text>
+    <line x1="292" y1="350" x2="732" y2="350" stroke="#c1121f" stroke-width="8"/>
+    <text x="512" y="770" text-anchor="middle" font-family="UnifrakturMaguntia" font-size="470" fill="#111111">D</text>
+    <line x1="292" y1="808" x2="732" y2="808" stroke="#111111" stroke-width="3"/>
+    <text x="512" y="862" text-anchor="middle" font-family="EB Garamond" font-weight="600" font-size="40" letter-spacing="8" fill="#111111">FILE No. 01</text>
+  </g>
+  <!-- The string loops through the hole (its centre is at about 491, 223 once the tag is turned). -->
+  <path d="M 330 30 C 400 70 470 150 482 214 M 720 24 C 640 70 540 150 500 214" fill="none" stroke="#c1121f" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 482 214 Q 491 236 500 214" fill="none" stroke="#c1121f" stroke-width="12" stroke-linecap="round"/>
   <rect x="10" y="10" width="1004" height="1004" fill="none" stroke="#111111" stroke-width="20"/></svg>

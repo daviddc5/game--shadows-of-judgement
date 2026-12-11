@@ -162,11 +162,11 @@ Giovanni has **Patience** (Waiting saves +1 more energy: calm and
 calculating). Both feed the energy read. Signature cards are the next step
 (see COLLECTION_AND_SHOP.md). Current
 roster: Deniz Kaya (Detective) and Giovanni Santoro (Vigilante). Their
-portraits are **placeholder ink silhouettes drawn in code**
-(`scripts/make-portraits.mjs`, Dec 2026): plain front-on head-and-shoulders
-shadows with no face drawn. Deniz has spiky, messy hair and one red string
-behind him; Giovanni has slicked-back hair, a suit and the red tie. A more
-detailed profile version looked off to the owner. They replaced the AI-made
+portraits are **placeholder case-file tags drawn in code**
+(`scripts/make-portraits.mjs`, Dec 2026): each character's initial in
+blackletter on a tag in their side's colours (paper D for Deniz, ink G for
+Giovanni), tied on with red string. Code-drawn silhouettes were tried first
+and looked off to the owner; no face is drawn until the owner's art exists. They replaced the AI-made
 portraits for the itch.io playtest. The AI-made portraits, and drafts for two
 more characters (Mara Vale, Wren), are kept in `art/drafts/`, not shipped.
 

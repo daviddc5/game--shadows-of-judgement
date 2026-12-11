@@ -1,15 +1,17 @@
-// Builds the placeholder character portraits: ink silhouettes drawn in code,
-// mostly black and white with one touch of red, in the game's look. They are
+// Builds the placeholder character portraits: case-file tags with each
+// character's initial, drawn in code, black and white with one touch of red. They are
 // not AI-made and carry no licence to track. Real drawings replace them by
 // swapping the PNG files (same names) or the paths in src/case/characters.js.
 //
 //   node scripts/make-portraits.mjs [name]
 //
 // Writes public/assets/images/portraits/<name>.png (1024 x 1024) and keeps the
-// SVG source next to it. Needs Playwright (preinstalled in Claude Code cloud
+// SVG source next to it (the PNG has the fonts baked in; the SVG
+// needs UnifrakturMaguntia and EB Garamond installed to look the same). Needs Playwright (preinstalled in Claude Code cloud
 // containers; elsewhere `npm i --no-save playwright`). Set CHROMIUM_PATH to
 // use a specific Chromium.
 import { mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -34,86 +36,52 @@ const vignette = `
 
 const frame = `<rect x="10" y="10" width="1004" height="1004" fill="none" stroke="${INK}" stroke-width="20"/>`;
 
-// Both portraits share one plain head-and-shoulders shadow, front on, with no
-// face drawn: the hair and clothes say who it is. The background is quiet
-// screentone, darker toward the edges.
+// Each portrait is a case-file tag with the character's initial in
+// blackletter: no face drawn, so nothing to look off. The tag takes the side's
+// colours (paper for the Detective, ink for the Vigilante), tied on with the
+// one touch of red. A simple, profile-style silhouette was tried first and
+// dropped (see git history).
 const background = `
   <defs>${tone("dots", 14, 2.6)}${vignette}</defs>
   <rect width="1024" height="1024" fill="${PAPER}"/>
   <rect width="1024" height="1024" fill="url(#dots)" mask="url(#edges)" opacity="0.75"/>`;
 
-/** Neck and shoulders; `square` makes them broader and flatter (a suit). */
-function shoulders(square) {
-  const s = square ? 40 : 0;
-  return `M ${90 - s} 1024 C ${100 - s} ${850 - s / 2} ${200} ${760 - s / 2} 400 ${735 - s / 3}
-    C 438 728 446 712 446 680 L 446 560 L 578 560 L 578 680 C 578 712 586 728 624 ${735 - s / 3}
-    C ${824} ${760 - s / 2} ${924 + s} ${850 - s / 2} ${934 + s} 1024 Z`;
-}
-
-const head = (rx, ry) => `
-  <ellipse cx="512" cy="470" rx="${rx}" ry="${ry}" fill="${INK}"/>
-  <ellipse cx="${512 - rx + 4}" cy="490" rx="24" ry="42" fill="${INK}"/>
-  <ellipse cx="${512 + rx - 4}" cy="490" rx="24" ry="42" fill="${INK}"/>`;
-
-/** Small deterministic random numbers, so the hair comes out the same every build. */
-function seeded(seed) {
-  let h = seed;
-  return () => ((h = (h * 1103515245 + 12345) % 2147483648) / 2147483648);
-}
-
-/** Messy hair: uneven pointed tufts around the head, hanging over the ears. */
-function messyHair() {
-  const rng = seeded(11);
-  const [cx, cy, rx, ry] = [512, 450, 160, 178];
-  const at = (deg, r) => [cx + rx * r * Math.cos((deg * Math.PI) / 180), cy + ry * r * Math.sin((deg * Math.PI) / 180)];
-  const [from, to, tufts] = [148, 392, 13];
-  const f = (n) => n.toFixed(1);
-  let [x, y] = at(from, 0.96);
-  let d = `M ${cx} ${cy + 60} L ${f(x)} ${f(y)}`;
-  for (let i = 0; i < tufts; i++) {
-    const a0 = from + (i * (to - from)) / tufts;
-    const a1 = from + ((i + 1) * (to - from)) / tufts;
-    // Tips lean away from the top, so the hair falls to each side.
-    const lean = (a0 + a1) / 2 < 270 ? -4 : 4;
-    const [tx, ty] = at((a0 + a1) / 2 + lean, 1.16 + rng() * 0.12);
-    const [c1x, c1y] = at(a0 + (a1 - a0) * 0.25, 1.08);
-    [x, y] = at(a1, 0.97 + rng() * 0.04);
-    const [c2x, c2y] = at(a0 + (a1 - a0) * 0.8, 1.04);
-    d += ` Q ${f(c1x)} ${f(c1y)} ${f(tx)} ${f(ty)} Q ${f(c2x)} ${f(c2y)} ${f(x)} ${f(y)}`;
-  }
-  return `<path d="${d} Z" fill="${INK}"/>`;
-}
-
-// Deniz Kaya, the Detective: messy hair and a plain crew-neck shirt, with one
-// red string from his case board behind him.
-function deniz() {
+function tag({ letter, label, file, dark }) {
+  const card = dark ? INK : "#fbfaf6";
+  const text = dark ? PAPER : INK;
+  // A shipping tag: clipped top corners and a reinforced hole for the string.
+  const shape = "M 262 150 L 762 150 L 842 250 L 842 900 L 182 900 L 182 250 Z";
   return `${background}
-  <path d="M 60 150 L 964 210" stroke="${RED}" stroke-width="10"/>
-  <circle cx="90" cy="152" r="16" fill="${INK}"/>
-  <circle cx="934" cy="208" r="16" fill="${INK}"/>
-  <path d="${shoulders(false)}" fill="${INK}"/>
-  ${head(140, 172)}
-  ${messyHair()}
-  <path d="M 432 722 C 476 762 548 762 592 722" fill="none" stroke="${PAPER}" stroke-width="8" stroke-linecap="round"/>
+  <g transform="rotate(-4 512 525)">
+    <path d="${shape}" fill="${card}" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>
+    <path d="${shape}" fill="none" stroke="${text}" stroke-width="3" transform="translate(512 525) scale(0.94) translate(-512 -525)" stroke-linejoin="round"/>
+    <circle cx="512" cy="222" r="34" fill="none" stroke="${text}" stroke-width="8"/>
+    <circle cx="512" cy="222" r="20" fill="${PAPER}" stroke="${INK}" stroke-width="3"/>
+    <text x="512" y="320" text-anchor="middle" font-family="EB Garamond" font-weight="600" font-size="44" letter-spacing="10" fill="${text}">${label}</text>
+    <line x1="292" y1="350" x2="732" y2="350" stroke="${RED}" stroke-width="8"/>
+    <text x="512" y="770" text-anchor="middle" font-family="UnifrakturMaguntia" font-size="470" fill="${text}">${letter}</text>
+    <line x1="292" y1="808" x2="732" y2="808" stroke="${text}" stroke-width="3"/>
+    <text x="512" y="862" text-anchor="middle" font-family="EB Garamond" font-weight="600" font-size="40" letter-spacing="8" fill="${text}">${file}</text>
+  </g>
+  <!-- The string loops through the hole (its centre is at about 491, 223 once the tag is turned). -->
+  <path d="M 330 30 C 400 70 470 150 482 214 M 720 24 C 640 70 540 150 500 214" fill="none" stroke="${RED}" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 482 214 Q 491 236 500 214" fill="none" stroke="${RED}" stroke-width="12" stroke-linecap="round"/>
   ${frame}`;
 }
 
-// Giovanni Santoro, the Vigilante: smooth slicked-back hair, a dark suit, a
-// white shirt and the red tie.
-function giovanni() {
-  return `${background}
-  <path d="${shoulders(true)}" fill="${INK}"/>
-  ${head(132, 172)}
-  <ellipse cx="512" cy="432" rx="142" ry="150" fill="${INK}"/>
-  <path d="M 412 370 C 460 326 560 324 612 358" fill="none" stroke="#3a3833" stroke-width="8" stroke-linecap="round"/>
-  <path d="M 444 712 L 512 920 L 580 712 L 552 700 L 512 760 L 472 700 Z" fill="${PAPER}"/>
-  <path d="M 494 712 L 530 712 L 523 748 L 501 748 Z" fill="${RED}"/>
-  <path d="M 501 748 L 523 748 L 534 920 L 512 952 L 490 920 Z" fill="${RED}"/>
-  <path d="M 444 712 L 404 800 L 486 890 M 580 712 L 620 800 L 538 890" fill="none" stroke="#3a3833" stroke-width="6" stroke-linejoin="round"/>
-  ${frame}`;
-}
+const PORTRAITS = {
+  "deniz-neutral": () => tag({ letter: "D", label: "DETECTIVE", file: "FILE No. 01" }),
+  "giovanni-neutral": () => tag({ letter: "G", label: "VIGILANTE", file: "FILE No. 02", dark: true }),
+};
 
-const PORTRAITS = { "deniz-neutral": deniz, "giovanni-neutral": giovanni };
+const FONTS_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "node_modules", "@fontsource");
+const fontFace = (family, file, weight) =>
+  `@font-face { font-family: "${family}"; font-weight: ${weight}; src: url("file://${join(FONTS_DIR, file)}"); }`;
+const FONT_CSS = [
+  fontFace("UnifrakturMaguntia", "unifrakturmaguntia/files/unifrakturmaguntia-latin-400-normal.woff2", 400),
+  fontFace("EB Garamond", "eb-garamond/files/eb-garamond-latin-400-normal.woff2", 400),
+  fontFace("EB Garamond", "eb-garamond/files/eb-garamond-latin-600-normal.woff2", 600),
+].join("\n");
 
 async function main() {
   const only = process.argv[2];
@@ -126,7 +94,12 @@ async function main() {
   for (const name of names) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">${PORTRAITS[name]()}</svg>`;
     writeFileSync(join(OUT, `${name}.svg`), svg);
-    await page.setContent(`<body style="margin:0">${svg}</body>`);
+    // A file:// page, so it may load the fonts from node_modules.
+    const html = join(tmpdir(), `portrait-${name}.html`);
+    writeFileSync(html, `<style>${FONT_CSS}</style><body style="margin:0">${svg}</body>`);
+    await page.goto(`file://${html}`);
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => Promise.all([...document.fonts].map((f) => f.load())));
     await page.locator("svg").screenshot({ path: join(OUT, `${name}.png`) });
     console.log(`wrote portraits/${name}.png`);
   }

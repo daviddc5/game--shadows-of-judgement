@@ -1,6 +1,6 @@
 # itch.io playtest release
 
-**Status:** Building (portraits done on `claude/longer-games-direction-e9aoos`)
+**Status:** Building (portraits and music done on `claude/longer-games-direction-e9aoos`)
 **Grilled:** 11 Dec 2026
 
 ## Goal
@@ -90,8 +90,8 @@ Builder: use this as written; only fill in the form link. The owner may edit.
 > form: **[feedback form link]**. Or just leave a comment below. Knowing what
 > confused you or made you stop helps most.
 >
-> **A note on the art:** the portraits and card art are simple placeholders
-> drawn in code while I learn to draw the real art myself. There's no music
+> **A note on the art:** the character tags and card art are simple
+> placeholders drawn in code while I learn to draw the real art myself. There's no music
 > yet, just sound effects.
 
 ## Feedback form (Google Form)
@@ -179,23 +179,15 @@ usually asks for a platform tag and a feedback request).
 
 ## Screens, art and sound
 
-### Silhouette portraits (replaces the AI portraits)
+### Placeholder portraits (replace the AI portraits)
 
-- Drawn by code, like the card art placeholders: ink-black silhouettes on the
-  page colour, mostly black and white with the one touch of red.
-  - Simple front-on head-and-shoulders shadows with no face drawn, on quiet
-    screentone (a first, more detailed profile version looked off to the
-    owner).
-  - **Deniz Kaya (Detective):** spiky, messy hair, a crew-neck shirt, one red
-    string from a case board behind him.
-  - **Giovanni Santoro (Vigilante):** smooth slicked-back hair, broad suit
-    shoulders, white shirt and the red tie. Built in `scripts/make-portraits.mjs`, written
-    to `public/assets/images/portraits/`.
-  - Moods: at least `neutral`; the battle screen already switches portraits by
-    mood (`portraitKey` in `src/case/characters.js`, `winning` falls back to
-    `neutral`). If cheap, add a `winning` and `losing` variant (for example a
-    red glint in the eyes, a head tilt, a sweat drop). The builder decides how
-    many moods are worth it.
+- **Case-file tags** drawn in code: each character's initial in blackletter on
+  a shipping tag in their side's colours, tied on with the red string. Deniz:
+  paper tag, ink D, "DETECTIVE", "FILE No. 01". Giovanni: ink tag, paper G,
+  "VIGILANTE", "FILE No. 02". No face is drawn.
+- Tried and dropped: detailed profile silhouettes, then simple front-on
+  silhouettes (both looked off to the owner). The owner liked the AI
+  portraits but chose not to ship them (see DIRECTION.md, "Art style").
 - **Keep the same slots.** Characters keep `files` in
   `src/case/characters.js`, so the owner's drawings drop in later by
   replacing files. Builder's choice how to make them; the suggestion is a
