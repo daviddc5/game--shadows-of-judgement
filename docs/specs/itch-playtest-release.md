@@ -1,6 +1,6 @@
 # itch.io playtest release
 
-**Status:** Building (portraits and music done on `claude/longer-games-direction-e9aoos`)
+**Status:** Ready to launch (owner's steps in `marketing/itch/LAUNCH.md`; portraits, music and media done on `claude/longer-games-direction-e9aoos`)
 **Grilled:** 11 Dec 2026
 
 ## Goal
@@ -83,7 +83,7 @@ Builder: use this as written; only fill in the form link. The owner may edit.
 > - Each character has their own ability, and allies can join the fight.
 >
 > **New here? Start with the tutorial** (Campaign, then Case 0). A match takes
-> about 10 minutes and plays on a phone or a computer.
+> a few minutes and plays on a phone or a computer.
 >
 > **Feedback wanted!** This is an early build: the art is placeholder, and
 > Cases I–III are still to come. If you play, please fill in this two-minute
@@ -132,7 +132,7 @@ usually asks for a platform tag and a feedback request).
 > Bait beats Counter, Ambush beats Waiting, so every turn is a read.
 >
 > It's free in the browser (works on a phone), single player against the computer,
-> about 10 minutes a match. Start with the tutorial.
+> a few minutes a match. Start with the tutorial.
 >
 > Play: **[itch link]**
 > Two-minute feedback form: **[form link]**
@@ -158,7 +158,7 @@ usually asks for a platform tag and a feedback request).
 >
 > What's in this build: a tutorial, single player against a computer opponent that only
 > reads what you could read, two characters with their own abilities, and
-> ally cards. It plays in the browser on a phone or a computer, about 10
+> ally cards. It plays in the browser on a phone or a computer, a few
 > minutes a match.
 >
 > It's early: the art is placeholder drawn in code, there's no music yet
@@ -256,8 +256,9 @@ usually asks for a platform tag and a feedback request).
 
 - The final page text is for the owner to read and adjust before publishing.
 - Which card-game Discords to post in (the owner knows the communities).
-- "About 10 minutes a match" is a guess (median 13 turns): the builder times a
-  real match during task 2 and corrects the page and posts if it's off.
+- Match length: the page says "a few minutes" (the simulator's median is 13
+  turns; nobody has timed a real match yet). Tester comments will show if it
+  needs a number.
 
 ## Tasks
 
